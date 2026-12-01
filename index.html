@@ -521,7 +521,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-candidates" aria-controls="candidates" aria-selected="true" data-target="candidates">숙소 후보</button>
       <button role="tab" id="tab-itinerary" aria-controls="itinerary" aria-selected="false" data-target="itinerary">일정</button>
-      <button role="tab" id="tab-stay" aria-controls="stay" aria-selected="false" data-target="stay">숙소·이동</button>
+      <button role="tab" id="tab-stay" aria-controls="stay" aria-selected="false" data-target="stay">숙소·항공</button>
       <button role="tab" id="tab-check" aria-controls="check" aria-selected="false" data-target="check">체크리스트</button>
     </div>
   </nav>
@@ -1100,10 +1100,10 @@
       </article>
     </section>
 
-    <!-- ══════════ 숙소·이동 ══════════ -->
+    <!-- ══════════ 숙소·항공 ══════════ -->
     <section class="panel" id="stay" role="tabpanel" aria-labelledby="tab-stay">
       <div class="sec-head"><h2>숙소</h2></div>
-      <p class="sec-note">금액은 조회 시점 기준 총액이며, 아직 확정되지 않은 항목은 배지로 구분했어요.</p>
+      <p class="sec-note">숙소 금액은 <b>8명·3박 총액</b>, 항공권은 <b>1인 기준</b>이에요. 모두 조회 시점 기준이고, 아직 확정되지 않은 항목은 배지로 구분했어요.</p>
 
       <!-- 시내 숙소 -->
       <article class="card stay-card">
@@ -1148,20 +1148,76 @@
         <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E3%81%AE%E6%B9%AF" target="_blank" rel="noopener">📍 구글 지도에서 열기 ↗</a>
       </article>
 
-      <!-- 항공 -->
+      <!-- 항공권 -->
+      <div class="sec-head" style="margin-top:20px"><h2>✈️ 항공권 <span style="font-size:12px;font-weight:700;color:#7C8DA5">1인 기준</span></h2></div>
+      <p class="sec-note">인천 → 삿포로 → 도쿄 → 인천 <b>편도 3구간 분리발권</b> 기준이에요. 2026-12-02 새벽 조회값(일반석·직항·세금·유류 포함)이고 가격은 실시간으로 바뀌어요.</p>
+
+      <!-- 1구간 -->
       <article class="card stay-card">
         <div class="stay-top">
           <div>
-            <h3>항공권</h3>
-            <p class="where">발권 전 · 특가 체크 중</p>
+            <h3>1구간 · 인천 → 삿포로</h3>
+            <p class="where">2/19(금) · 진에어 15:15 → 18:00</p>
           </div>
-          <span class="pill p-warn">미발권</span>
+          <span class="pill p-warn">발권 전</span>
         </div>
         <dl class="rows">
-          <div class="row"><dt>1인 요금</dt><dd>59–65만 원대<small>2/19·2/23·2/27 세 구간 · 분리발권 유력</small></dd></div>
-          <div class="row"><dt>토론토 왕복</dt><dd>에어캐나다 오픈조 등<small>2/18 출발 · 2/23 삿포로→도쿄 · 2/27 도쿄→토론토</small></dd></div>
+          <div class="row"><dt>최저가</dt><dd>₩257,300<small>NOL · 삼성카드 결제 기준</small></dd></div>
+          <div class="row"><dt>다른 채널</dt><dd>₩263,616 네이버 · ₩264,400 진에어 공홈</dd></div>
+          <div class="row"><dt>수하물</dt><dd>위탁 15kg<small>직항 · 약 2시간 45분</small></dd></div>
         </dl>
-        <div class="tip blue"><span class="ico">✈️</span><span>가격이 자주 바뀌어 매일 오전 10:30 특가를 확인하고 있어요. 최저가가 나오면 바로 알려드릴게요.</span></div>
+      </article>
+
+      <!-- 2구간 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>2구간 · 삿포로 → 도쿄</h3>
+            <p class="where">2/23(화) · 시간대별로 가격 차이가 커요</p>
+          </div>
+          <span class="pill p-warn">발권 전</span>
+        </div>
+        <div class="alts">
+          <h4>1인 가격 · 출발 시간대별</h4>
+          <div class="alt"><span><b>13:30</b> ANA → 하네다 15:10</span><b>₩159,498</b></div>
+          <div class="alt"><span><b>20:30</b> ANA → 하네다 22:10 <small>(−₩21,000)</small></span><b>₩138,498</b></div>
+          <div class="alt"><span><b>21:15</b> JAL → 하네다 23:00 <small>(−₩36,598)</small></span><b>₩122,900</b></div>
+          <p class="hint">13:30은 2/23 10:00 시카노유 셔틀 → 삿포로역 → 신치토세로 바로 연결되고 도쿄 저녁 시간이 넉넉해요. 21:15는 가장 싸지만 하네다 23:00 도착이라 도쿄 숙소 입실이 늦어요.</p>
+        </div>
+        <div class="tip blue"><span class="ico">🚌</span><span>10:00 셔틀을 타면 12:20·12:30편은 매우 빠듯해요. 실질 선택지는 <b>13:30 · 20:30 · 21:15</b> 세 편이에요.</span></div>
+      </article>
+
+      <!-- 3구간 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>3구간 · 도쿄 나리타 → 인천</h3>
+            <p class="where">2/27(토) · 이른 비행 vs 느긋한 비행</p>
+          </div>
+          <span class="pill p-warn">발권 전</span>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>대한항공 08:30</dt><dd>₩212,200<small>트립닷컴 · 11:00 인천 도착 · 위탁 23kg</small></dd></div>
+          <div class="row"><dt>제주항공 12:05</dt><dd>₩224,229<small>네이버 · 15:10 인천 도착 · 위탁 15kg</small></dd></div>
+        </dl>
+        <div class="tip"><span class="ico">⏰</span><span>대한항공 08:30은 나리타를 <b>06:30경 출발</b>해야 해요. 제주항공 12:05는 느긋하지만 1인 <b>₩12,029</b> 비싸요.</span></div>
+      </article>
+
+      <!-- 총액 비교 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>1인 총액 비교</h3>
+            <p class="where">3구간 합계 · 1인 기준</p>
+          </div>
+          <span class="pill p-warn">발권 전</span>
+        </div>
+        <div class="alts">
+          <h4>어느 편을 고르느냐에 따라</h4>
+          <div class="alt"><span>최저가 조합 <small>(2/23 21:15 JAL 포함)</small></span><b>약 ₩592,400~602,000</b></div>
+          <div class="alt"><span>낮편 조합 <small>(2/23 13:30 ANA + 2/27 12:05 제주)</small></span><b>약 ₩641,000~647,000</b></div>
+          <p class="hint">약 4.9만~5.5만 원 차이예요. 2/23 저녁·심야 도착을 감수하면 그만큼 싸고, 도쿄 첫날 저녁을 여유 있게 쓰려면 낮편이 편해요. 구간별 최저 채널을 섞은 값이라 조회 시점에 따라 조금 달라져요.</p>
+        </div>
       </article>
 
       <div class="sec-head" style="margin-top:20px"><h2>이동 & 지도</h2></div>
