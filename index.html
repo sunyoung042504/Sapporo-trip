@@ -1159,7 +1159,7 @@
   var OTHERS = [
     {kind:'st',    size:20, name:'삿포로역',            sub:'JR·지하철 · 공항 쾌속 37분', ll:[43.06866,141.35076], label:'<b>삿포로역</b>시카노유 셔틀 · 북쪽 출구', dir:'bottom'},
     {kind:'st',    size:20, name:'오도리역',            sub:'지하철 3개 노선',            ll:[43.06035,141.35372], label:'<b>오도리역</b>비에이 집결 · 31번 출구<br>공항버스 정류장', dir:'bottom'},
-    {kind:'st',    size:20, name:'스스키노역',          sub:'지하철 · 번화가',            ll:[43.05545,141.35331], label:'<b>스스키노역</b>공항버스 정류장', dir:'left'},
+    {kind:'st',    size:20, name:'스스키노역',          sub:'지하철 · 번화가',            ll:[43.05545,141.35331], label:'<b>스스키노역</b>공항버스 정류장', dir:'left', off:[-10,7]},
     {kind:'biei',  size:20, name:'비에이 투어 집결지',  sub:'오도리역 31번 출구 앞 공원 · 2/20 08:10', ll:[43.06166,141.35528]},
     {kind:'shika', size:20, name:'시카노유 셔틀 탑승',  sub:'삿포로역 북쪽 출구 · 2/22 15:00', ll:[43.06974,141.35071], dx:-8, dy:-7},
     {kind:'air',   size:16, name:'오도리공원 정류장',   sub:'공항 리무진 ¥1,500 · 산그란 도보 4분', ll:[43.06073,141.35356], dx:-11, dy:-10},
@@ -1194,7 +1194,7 @@
     if(o.label){
       m.bindTooltip(o.label, {
         permanent:true, direction:o.dir || 'top', className:'map-callout', opacity:1,
-        interactive:false, offset:o.dir === 'left' ? [-10,0] : o.dir === 'bottom' ? [0,10] : [0,-10]
+        interactive:false, offset:o.off || (o.dir === 'left' ? [-10,0] : o.dir === 'bottom' ? [0,10] : [0,-10])
       });
     }
     pts.push(o.ll);
