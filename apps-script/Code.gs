@@ -44,9 +44,6 @@ function doPost(e) {
 
 function sheet() {
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  try {
-    if (ss.getSpreadsheetTimeZone() !== 'Asia/Seoul') ss.setSpreadsheetTimeZone('Asia/Seoul');
-  } catch (tzErr) {}
   var sh = ss.getSheetByName(SHEET_NAME) || ss.getActiveSheet();
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, 6).setValues([['id', 'category', 'author', 'title', 'memo', 'created_at']]);
@@ -81,11 +78,10 @@ function readItems() {
 function appendItem(item) {
   var sh = sheet();
   var row = sh.getLastRow() + 1;
+  sh.getRange(row, 1, 1, 6).setNumberFormat('@');   // id·시각을 글자 그대로 저장
   sh.getRange(row, 1, 1, 6).setValues([[
     item.id, item.category, item.author, item.title, item.memo, item.created_at
   ]]);
-  sh.getRange(row, 1).setNumberFormat('@');                // id는 텍스트로 유지
-  sh.getRange(row, 6).setNumberFormat('yyyy-mm-dd hh:mm');
 }
 
 function parseBody(e) {
@@ -111,7 +107,7 @@ function normalize(b) {
     author: author,
     title: title,
     memo: memo,
-    created_at: new Date()
+    created_at: nowKst()
   };
 }
 
