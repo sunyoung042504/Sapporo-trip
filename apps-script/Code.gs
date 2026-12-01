@@ -61,13 +61,14 @@ function readItems() {
   for (var i = values.length - 1; i >= 0; i--) {          // 최신 글이 위로
     var r = values[i];
     if (!String(r[3] || '').trim()) continue;             // 제목 없는 행은 건너뜀
+    var when = r[5];
     out.push({
       id: String(r[0] || ''),
       category: String(r[1] || '기타'),
       author: String(r[2] || ''),
       title: String(r[3] || ''),
       memo: String(r[4] || ''),
-      created_at: String(r[5] || '')
+      created_at: (when instanceof Date) ? Utilities.formatDate(when, 'Asia/Seoul', 'yyyy-MM-dd HH:mm') : String(when || '')
     });
     if (out.length >= MAX_ITEMS) break;
   }
@@ -80,7 +81,8 @@ function appendItem(item) {
   sh.getRange(row, 1, 1, 6).setValues([[
     item.id, item.category, item.author, item.title, item.memo, item.created_at
   ]]);
-  sh.getRange(row, 1, 1, 6).setNumberFormat('@');  // id·날짜를 텍스트로 유지
+  sh.getRange(row, 1).setNumberFormat('@');                // id는 텍스트로 유지
+  sh.getRange(row, 6).setNumberFormat('yyyy-mm-dd hh:mm');
 }
 
 function parseBody(e) {
@@ -106,7 +108,7 @@ function normalize(b) {
     author: author,
     title: title,
     memo: memo,
-    created_at: nowKst()
+    created_at: new Date()
   };
 }
 
