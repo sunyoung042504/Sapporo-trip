@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1E293B">
 <title>삿포로 가족여행 · 2027. 2. 19 – 2. 27</title>
-<meta name="description" content="2027년 2월 19일~27일 삿포로·도쿄 가족여행 일정, 숙소, 준비물 체크리스트">
+<meta name="description" content="2027년 2월 19일~27일 삿포로·도쿄 가족여행 일정, 숙소 후보, 준비물 체크리스트">
 <meta property="og:title" content="삿포로 가족여행 · 2027. 2. 19 – 2. 27">
-<meta property="og:description" content="8명 가족 여행 일정 · 숙소 · 체크리스트">
+<meta property="og:description" content="8명 가족 여행 · 숙소 후보 · 체크리스트">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{
     --ice:#F0F6FF;
@@ -30,10 +32,10 @@
     margin:0;
     background:var(--ice);
     color:var(--navy);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
     font-size:15px;
     line-height:1.55;
-    letter-spacing:-0.01em;
+    letter-spacing:-0.02em;
     word-break:keep-all;
     overflow-wrap:anywhere;
   }
@@ -77,8 +79,8 @@
   .tabs{display:flex;gap:4px;background:#E2ECFA;border-radius:12px;padding:4px}
   .tabs button{
     flex:1;appearance:none;border:0;background:transparent;cursor:pointer;
-    font-family:inherit;font-size:13.5px;font-weight:700;color:#5B7291;
-    padding:9px 4px;border-radius:9px;letter-spacing:-0.02em;
+    font-family:inherit;font-size:12.5px;font-weight:700;color:#5B7291;
+    padding:9px 2px;border-radius:9px;letter-spacing:-0.035em;white-space:nowrap;
     transition:background .18s,color .18s,box-shadow .18s;
   }
   .tabs button[aria-selected="true"]{
@@ -222,6 +224,74 @@
   .map-link .arrow{flex:0 0 auto;color:#A7B8CE;font-size:15px;font-weight:700}
   .map-link:active{background:#F7FAFF}
 
+  /* ── 숙소 후보 ─────────────────────────── */
+  .cmp{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 13px 8px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(30,41,59,.04),0 8px 20px -14px rgba(30,41,59,.25);
+  }
+  .cmp h3{margin:0 0 6px;font-size:12px;font-weight:800;color:#4B6285;letter-spacing:.02em}
+  .cmp table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  .cmp th,.cmp td{text-align:left;padding:7px 0;border-top:1px solid #EDF3FC;vertical-align:baseline}
+  .cmp thead th{border-top:0;padding-bottom:5px;font-size:10.5px;font-weight:700;color:#8496AC;letter-spacing:.03em}
+  .cmp th+th,.cmp td+td{text-align:right;padding-left:8px}
+  .cmp td.n{font-weight:700;letter-spacing:-0.02em}
+  .cmp td.room{font-size:11.5px;color:var(--muted);font-weight:600}
+  .cmp td.p{font-weight:800;letter-spacing:-0.02em;white-space:nowrap}
+  .cmp tr.best td.p{color:var(--blue)}
+  .cmp .pct{display:block;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:0}
+  .cmp tr.best .pct{color:var(--blue);font-weight:700}
+
+  .cand{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(30,41,59,.04),0 12px 26px -20px rgba(30,41,59,.4);
+  }
+  .cand-media{position:relative;aspect-ratio:16/10;background:#E4EEFC;overflow:hidden}
+  .cand-media img{display:block;width:100%;height:100%;object-fit:cover}
+  .cand-rank{
+    position:absolute;left:10px;top:10px;display:inline-block;
+    background:rgba(23,32,51,.72);color:#fff;font-size:10.5px;font-weight:800;
+    letter-spacing:-0.01em;padding:4px 9px;border-radius:999px;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .cand-rank.best{background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%)}
+  .cand-body{padding:13px 14px 14px}
+  .cand-body h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .cand-en{margin:2px 0 0;font-size:11px;font-weight:600;color:#8496AC;letter-spacing:.01em}
+  .price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:9px}
+  .price strong{font-size:22px;font-weight:800;letter-spacing:-0.035em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .price .cond{font-size:11.5px;font-weight:700;color:#4B6285;background:#EEF4FD;padding:3px 7px;border-radius:6px}
+  .was{margin:4px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cand-rows{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+  .crow{display:flex;gap:10px;padding:3px 0;font-size:13px;line-height:1.45}
+  .crow dt{flex:0 0 34px;color:var(--muted);font-weight:600}
+  .crow dd{margin:0;font-weight:700;letter-spacing:-0.01em}
+  .pc{margin-top:8px;border-radius:10px;padding:8px 10px 9px}
+  .pc.plus{background:#F2FAF8;border:1px solid #DCEFE9}
+  .pc.minus{background:#FDF7EE;border:1px solid #F4E7CE}
+  .plabel{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#fff;padding:2px 6px;border-radius:5px;margin-bottom:5px}
+  .pc.plus .plabel{background:#0F766E}
+  .pc.minus .plabel{background:#B45309}
+  .pc ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:12.5px;line-height:1.45}
+  .pc li{display:flex;gap:6px;padding-left:1px}
+  .pc li::before{flex:0 0 auto;font-weight:800}
+  .pc.plus li{color:#134E48}
+  .pc.plus li::before{content:"✓";color:#0F766E}
+  .pc.minus li{color:#7C4A08}
+  .pc.minus li::before{content:"·";color:#B45309}
+  .cand-note{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:#1E40AF;background:#EFF6FF;border-radius:8px;padding:7px 9px}
+  .cand-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .cand-actions a{
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    min-height:42px;border-radius:10px;text-decoration:none;
+    font-size:12.5px;font-weight:700;letter-spacing:-0.02em;
+  }
+  .btn-map2{background:#F4F9FF;border:1px solid #D7E5F9;color:#2563EB}
+  .btn-map2:active{background:#E7F0FD}
+  .btn-review{background:#FFF8F1;border:1px solid #F1DFC9;color:#A85B0E}
+  .btn-review:active{background:#FBEFE1}
+
   /* ── CHECKLIST ──────────────────────────── */
   .prog{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
   .bar{flex:1;height:7px;border-radius:99px;background:#DDE9F8;overflow:hidden}
@@ -296,15 +366,189 @@
 
   <nav class="tabbar" aria-label="페이지 구역">
     <div class="tabs" role="tablist">
-      <button role="tab" id="tab-itinerary" aria-controls="itinerary" aria-selected="true" data-target="itinerary">일정</button>
+      <button role="tab" id="tab-candidates" aria-controls="candidates" aria-selected="true" data-target="candidates">숙소 후보</button>
+      <button role="tab" id="tab-itinerary" aria-controls="itinerary" aria-selected="false" data-target="itinerary">일정</button>
       <button role="tab" id="tab-stay" aria-controls="stay" aria-selected="false" data-target="stay">숙소·이동</button>
       <button role="tab" id="tab-check" aria-controls="check" aria-selected="false" data-target="check">체크리스트</button>
     </div>
   </nav>
 
   <main>
+    <!-- ══════════ 숙소 후보 ══════════ -->
+    <section class="panel on" id="candidates" role="tabpanel" aria-labelledby="tab-candidates">
+      <div class="sec-head"><h2>숙소 후보</h2><span class="cnt">4곳</span></div>
+      <p class="sec-note">2/19–22 · 3박 · 가족 8명 같은 조건으로 비교했어요. 금액은 2026-12-01 조회 시점의 세금·봉사료 포함 총액이고, 삿포로시 입욕세는 현장 결제예요.</p>
+
+      <div class="cmp">
+        <h3>8명 3박 총액 한눈에</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">숙소</th><th scope="col">객실</th><th scope="col">총액</th></tr>
+          </thead>
+          <tbody>
+            <tr class="best"><td class="n">뉴 오타니 인</td><td class="room">5인실+3인실</td><td class="p">₩1,327,342<span class="pct">최저가</span></td></tr>
+            <tr><td class="n">산그란</td><td class="room">4인실 ×2</td><td class="p">₩1,730,736<span class="pct">+40.3만</span></td></tr>
+            <tr><td class="n">코코 오도리</td><td class="room">4인실 ×2</td><td class="p">₩1,730,946<span class="pct">+40.4만</span></td></tr>
+            <tr><td class="n">그랑벨</td><td class="room">퀸룸 ×3</td><td class="p">₩1,844,043<span class="pct">+51.7만</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 1. 뉴 오타니 -->
+      <article class="cand">
+        <div class="cand-media">
+          <img src="images/hotel-new-otani.jpg" alt="뉴 오타니 인 삿포로 커넥팅 트윈 객실" width="768" height="511">
+          <span class="cand-rank best">1 · 가성비 1위</span>
+        </div>
+        <div class="cand-body">
+          <h3>뉴 오타니 인 삿포로</h3>
+          <p class="cand-en">New Otani Inn Sapporo</p>
+          <div class="price"><strong>₩1,327,342</strong><span class="cond">8명 · 3박</span></div>
+          <p class="was">트립닷컴 기준 · 부킹닷컴 ₩1,367,505 · 이미 잡아 둔 5인실을 그대로 써서 가장 저렴해요</p>
+          <dl class="cand-rows">
+            <div class="crow"><dt>객실</dt><dd>5인실 + 3인실 (8명)</dd></div>
+            <div class="crow"><dt>위치</dt><dd>삿포로역 도보 7~8분 · 오도리역 3분</dd></div>
+            <div class="crow"><dt>취소</dt><dd>무료취소</dd></div>
+          </dl>
+          <div class="pc plus">
+            <span class="plabel">장점</span>
+            <ul>
+              <li>가장 저렴</li>
+              <li>5인실에서 다 같이 모이기 좋음</li>
+              <li>무료취소</li>
+            </ul>
+          </div>
+          <div class="pc minus">
+            <span class="plabel">단점</span>
+            <ul>
+              <li>대욕장 없음</li>
+              <li>연식 있음</li>
+            </ul>
+          </div>
+          <p class="cand-note">지금 2인실 + 5인실을 예약해 둔 상태예요. 2인실만 3인실로 바꾸면 8명이 돼요.</p>
+          <div class="cand-actions">
+            <a class="btn-map2" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%BF%E3%83%8B%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">📍 지도</a>
+            <a class="btn-review" href="https://kr.trip.com/hotels/sapporo-hotel-detail-703404/new-otani-inn-sapporo/review.html" target="_blank" rel="noopener">⭐ 리뷰 275개</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 산그란 -->
+      <article class="cand">
+        <div class="cand-media">
+          <img src="images/hotel-sangran.jpg" alt="산그란 호텔 게스트룸 (이층침대 + 트윈)" width="900" height="600">
+          <span class="cand-rank">2 · 대욕장</span>
+        </div>
+        <div class="cand-body">
+          <h3>삿포로 산그란 호텔</h3>
+          <p class="cand-en">SAN GRAN HOTEL 札幌大通公園</p>
+          <div class="price"><strong>₩1,730,736</strong><span class="cond">8명 · 3박</span></div>
+          <p class="was">트립닷컴 · 2/11 12:00 전 무료취소 · 다다미 4인실 2실은 ₩1,911,084</p>
+          <dl class="cand-rows">
+            <div class="crow"><dt>객실</dt><dd>게스트룸 4인실 × 2</dd></div>
+            <div class="crow"><dt>위치</dt><dd>오도리 공원 앞 도보 1분</dd></div>
+            <div class="crow"><dt>취소</dt><dd>2/11 12:00까지 무료</dd></div>
+          </dl>
+          <div class="pc plus">
+            <span class="plabel">장점</span>
+            <ul>
+              <li>투숙객 무료 대욕장</li>
+              <li>오도리 공원 정면 위치</li>
+            </ul>
+          </div>
+          <div class="pc minus">
+            <span class="plabel">단점</span>
+            <ul>
+              <li>게스트룸 27㎡ 이층침대 구조</li>
+              <li>다다미방으로 바꾸면 +18만 원</li>
+            </ul>
+          </div>
+          <div class="cand-actions">
+            <a class="btn-map2" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92" target="_blank" rel="noopener">📍 지도</a>
+            <a class="btn-review" href="https://kr.trip.com/hotels/sapporo-hotel-detail-114435820/san-gran-hotel-sapporo-odori-koen/review.html" target="_blank" rel="noopener">⭐ 리뷰 54개</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 코코 -->
+      <article class="cand">
+        <div class="cand-media">
+          <img src="images/hotel-koko.jpg" alt="코코 호텔 삿포로 오도리 외관" width="900" height="600">
+          <span class="cand-rank">3 · 넓은 방</span>
+        </div>
+        <div class="cand-body">
+          <h3>코코 호텔 삿포로 오도리</h3>
+          <p class="cand-en">KOKO HOTEL Sapporo Odori</p>
+          <div class="price"><strong>₩1,730,946</strong><span class="cond">8명 · 3박</span></div>
+          <p class="was">트립닷컴 · 2/17 자정 전 무료취소 · 아고다 ₩1,780,093</p>
+          <dl class="cand-rows">
+            <div class="crow"><dt>객실</dt><dd>4인실 34㎡ × 2</dd></div>
+            <div class="crow"><dt>위치</dt><dd>오도리역 · 다누키코지 도보권</dd></div>
+            <div class="crow"><dt>취소</dt><dd>2/17 자정까지 무료</dd></div>
+          </dl>
+          <div class="pc plus">
+            <span class="plabel">장점</span>
+            <ul>
+              <li>34㎡ 넓은 방에 싱글침대 4개씩</li>
+              <li>이층침대 아님</li>
+            </ul>
+          </div>
+          <div class="pc minus">
+            <span class="plabel">단점</span>
+            <ul>
+              <li>대욕장 없음</li>
+              <li>잔여 객실 적음</li>
+            </ul>
+          </div>
+          <div class="cand-actions">
+            <a class="btn-map2" href="https://www.google.com/maps/search/?api=1&amp;query=KOKO%20HOTEL%20%E6%9C%AD%E5%B9%8C%E5%A4%A7%E9%80%9A" target="_blank" rel="noopener">📍 지도</a>
+            <a class="btn-review" href="https://kr.trip.com/hotels/sapporo-hotel-detail-57324539/koko-hotel-sapporo-odori/review.html" target="_blank" rel="noopener">⭐ 리뷰 1,072개</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 그랑벨 -->
+      <article class="cand">
+        <div class="cand-media">
+          <img src="images/hotel-granbell.jpg" alt="삿포로 호텔 바이 그랑벨 겨울 외관" width="900" height="600">
+          <span class="cand-rank">4 · 신축·온천</span>
+        </div>
+        <div class="cand-body">
+          <h3>삿포로 호텔 바이 그랑벨</h3>
+          <p class="cand-en">SAPPORO HOTEL by GRANBELL</p>
+          <div class="price"><strong>₩1,844,043</strong><span class="cond">8명 · 3박</span></div>
+          <p class="was">아고다 쿠폰 적용 기준 · 부킹닷컴 ₩1,862,313 · 입욕세 별도</p>
+          <dl class="cand-rows">
+            <div class="crow"><dt>객실</dt><dd>퀸룸 24㎡ × 3실</dd></div>
+            <div class="crow"><dt>위치</dt><dd>삿포로역 북쪽 도보 약 7분</dd></div>
+            <div class="crow"><dt>취소</dt><dd>2/17 0시까지 무료</dd></div>
+          </dl>
+          <div class="pc plus">
+            <span class="plabel">장점</span>
+            <ul>
+              <li>2025년 신축</li>
+              <li>25층 천연온천 스파 무료</li>
+            </ul>
+          </div>
+          <div class="pc minus">
+            <span class="plabel">단점</span>
+            <ul>
+              <li>3개 방으로 나뉨</li>
+            </ul>
+          </div>
+          <p class="cand-note">2/22 시카노유 셔틀을 타는 삿포로역 북쪽 출구와 가까운 위치예요.</p>
+          <div class="cand-actions">
+            <a class="btn-map2" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E3%83%9B%E3%83%86%E3%83%AB%20by%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%99%E3%83%AB" target="_blank" rel="noopener">📍 지도</a>
+            <a class="btn-review" href="https://kr.trip.com/hotels/sapporo-hotel-detail-124300563/sapporo-hotel-by-granbell/review.html" target="_blank" rel="noopener">⭐ 리뷰 986개</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="tip blue"><span class="ico">🧾</span><span>네 곳 모두 <b>2/19–22 · 3박 · 8명</b> 기준이에요. 무료취소 기한(산그란 2/11, 코코·그랑벨 2/17)이 지나면 취소가 어려우니 그 전에 정하면 좋아요.</span></div>
+    </section>
+
     <!-- ══════════ 일정 ══════════ -->
-    <section class="panel on" id="itinerary" role="tabpanel" aria-labelledby="tab-itinerary">
+    <section class="panel" id="itinerary" role="tabpanel" aria-labelledby="tab-itinerary">
 
       <div class="keytimes">
         <h3>예약사항</h3>
@@ -474,8 +718,8 @@
             <span class="ev-time">밤</span><span class="ev-dot"></span>
             <div class="ev-body">
               <p>도쿄 숙소 도착</p>
-              <p class="note">도쿄 자택 · 숙박비 없음</p>
-              <span class="badge b-done">무료 숙박</span>
+              <p class="note">도쿄 숙소 (미정)</p>
+              <span class="badge b-set">미정</span>
             </div>
           </li>
         </ul>
@@ -707,8 +951,12 @@
     b.addEventListener('click', function(){ show(b.dataset.target); });
   });
 
+  /* #schedule은 예전 링크용 별칭 */
+  var ALIAS = { schedule: 'itinerary' };
   var initial = (location.hash || '').replace('#','');
-  if(initial && document.getElementById(initial) && document.getElementById(initial).classList.contains('panel')) show(initial, false);
+  initial = ALIAS[initial] || initial;
+  var target = (initial && document.getElementById(initial) && document.getElementById(initial).classList.contains('panel')) ? initial : 'candidates';
+  show(target, false);
 
   /* ── 체크리스트 저장 ── */
   var KEY = 'sapporo-family-trip-2027-checklist';
