@@ -238,24 +238,11 @@
   .map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid #DCE7F5;background:#E8F0FA}
   #stayMap{height:340px;width:100%;background:#F1F4F8;z-index:1}
   #stayMap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
-  .map-shield{
-    position:absolute;inset:0;z-index:400;border:0;padding:8px 8px 0 0;cursor:pointer;
-    display:flex;align-items:flex-start;justify-content:flex-end;
-    background:none;font-family:inherit;
+  .map-hint{
+    display:flex;align-items:center;gap:4px;margin:6px 0 0;
+    font-size:10.5px;font-weight:700;color:#5B7291;letter-spacing:-0.02em;
   }
-  .map-shield span{
-    background:rgba(23,32,51,.87);color:#fff;font-size:11px;font-weight:700;
-    padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(15,23,42,.3);
-    letter-spacing:-0.02em;
-  }
-  .map-shield[hidden]{display:none}
-  .map-lock{
-    position:absolute;right:8px;top:8px;z-index:400;cursor:pointer;
-    border:1px solid rgba(255,255,255,.55);background:rgba(23,32,51,.8);color:#fff;
-    font-family:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;
-    letter-spacing:-0.02em;
-  }
-  .map-lock[hidden]{display:none}
+  .map-hint.on{color:#2563EB}
   .map-legend{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:700;color:#33517A}
   .map-legend li{display:flex}
   .map-legend button,.map-legend .lg-item{
@@ -515,9 +502,8 @@
         <h3>📍 숙소 4곳 위치 한눈에 <span class="mh">번호를 누르면 아래 카드로 이동해요</span></h3>
         <div class="map-wrap">
           <div id="stayMap" role="img" aria-label="삿포로 숙소 4곳과 역·비에이 집결지·시카노유 셔틀·공항버스 정류장 지도"></div>
-          <button type="button" class="map-shield" id="mapShield"><span>지도를 움직이려면 한 번 탭하세요</span></button>
-          <button type="button" class="map-lock" id="mapLock" hidden>지도 잠금</button>
         </div>
+        <p class="map-hint" id="mapHint">👆 지도를 한 번 탭하면 끌어서 움직일 수 있어요</p>
         <ul class="map-legend">
           <li><button type="button" data-cand="cand-1"><i class="lg">1</i>뉴오타니</button></li>
           <li><button type="button" data-cand="cand-2"><i class="lg">2</i>코코</button></li>
@@ -528,7 +514,7 @@
           <li><span class="lg-item"><i class="lg shika"></i>시카노유 셔틀</span></li>
           <li><span class="lg-item"><i class="lg air"></i>공항버스</span></li>
         </ul>
-        <p class="map-note">핀 좌표는 구글맵에서 확인했어요. 1~4번은 숙소 카드로 이동하고, 역·탑승지 핀을 누르면 이름이 떠요. 지도를 탭하면 확대·이동할 수 있어요.</p>
+        <p class="map-note">핀 좌표는 구글맵에서 확인했어요. 1~4번은 숙소 카드로 이동하고, 역·탑승지 핀을 누르면 이름이 떠요.</p>
         <p class="map-note">※ 참고: 비에이 투어 최저가 업체(유투어버스 07:10) 이용 시 집결지가 삿포로역이라 그랑벨·뉴 오타니 인이 가장 가까워요.</p>
       </div>
 
@@ -1162,8 +1148,10 @@
 
   var map = L.map(mapEl, {
     zoomControl: true, dragging: false, touchZoom: false, scrollWheelZoom: false,
-    doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25
+    doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25,
+    attributionControl: false
   });
+  L.control.attribution({position:'topright', prefix:false}).addTo(map);
   map.setView([43.0632, 141.3532], 15);
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
     maxZoom: 16,
@@ -1230,17 +1218,20 @@
   setTimeout(fit, 120);
   window.addEventListener('resize', function(){ map.invalidateSize(); });
 
-  var shield = document.getElementById('mapShield');
-  var lock = document.getElementById('mapLock');
+  var hint = document.getElementById('mapHint');
   function setInteractive(on){
     ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom'].forEach(function(k){
       map[k][on ? 'enable' : 'disable']();
     });
-    shield.hidden = on;
-    lock.hidden = !on;
+    if(hint){
+      hint.classList.toggle('on', on);
+      hint.textContent = on ? '✥ 지도를 끌거나 손가락으로 벌려 확대할 수 있어요' : '👆 지도를 한 번 탭하면 끌어서 움직일 수 있어요';
+    }
   }
-  shield.addEventListener('click', function(){ setInteractive(true); });
-  lock.addEventListener('click', function(){ setInteractive(false); });
+  map.once('click', function(){ setInteractive(true); });
+  Array.prototype.forEach.call(document.querySelectorAll('.leaflet-control-zoom a'), function(a){
+    a.addEventListener('click', function(){ setInteractive(true); });
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll('.map-legend [data-cand]'), function(b){
     b.addEventListener('click', function(){ goCard(b.dataset.cand); });
