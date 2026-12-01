@@ -338,6 +338,7 @@
   .cand-media{position:relative;aspect-ratio:16/10;background:#E4EEFC;overflow:hidden}
   .cand-media img{display:block;width:100%;height:100%;object-fit:cover}
   .cand-media.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .cand-media.duo.media-wide-right{grid-template-columns:0.7fr 1.3fr}
   .cand-media.duo figure{margin:0;position:relative;overflow:hidden;min-width:0}
   .cand-media.duo figcaption{
     position:absolute;left:0;right:0;bottom:0;padding:9px 7px 4px;
@@ -628,7 +629,7 @@
 
       <!-- 2. 코코 -->
       <article class="cand" id="cand-2">
-        <div class="cand-media duo">
+        <div class="cand-media duo media-wide-right">
           <figure>
             <img src="images/hotel-koko.jpg?v=2" alt="코코 호텔 삿포로 오도리 외관" width="900" height="600">
             <figcaption>외관</figcaption>
