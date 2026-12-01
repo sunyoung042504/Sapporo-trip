@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E293B">
+<title>삿포로 가족여행 · 2027. 2. 19 – 2. 27</title>
+<meta name="description" content="2027년 2월 19일~27일 삿포로·도쿄 가족여행 일정, 숙소, 준비물 체크리스트">
+<meta property="og:title" content="삿포로 가족여행 · 2027. 2. 19 – 2. 27">
+<meta property="og:description" content="8명 가족 여행 일정 · 숙소 · 체크리스트">
+<style>
+  :root{
+    --ice:#F0F6FF;
+    --ice-2:#E4EEFC;
+    --navy:#1E293B;
+    --blue:#2563EB;
+    --blue-soft:#DBE9FE;
+    --muted:#64748B;
+    --line:#DCE7F5;
+    --card:#FFFFFF;
+    --ok:#0F766E;
+    --ok-bg:#E6F6F3;
+    --warn:#B45309;
+    --warn-bg:#FDF3E3;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ice);
+    color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:480px;margin:0 auto;background:var(--ice);min-height:100vh;padding-bottom:40px}
+
+  /* ── HERO ───────────────────────────────── */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:26px 20px 22px;
+    color:#fff;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(96,165,250,.45) 0%, rgba(37,99,235,0) 58%),
+      radial-gradient(90% 70% at 0% 0%, rgba(56,189,248,.22) 0%, rgba(56,189,248,0) 60%),
+      linear-gradient(160deg,#22314A 0%,#1E293B 45%,#172033 100%);
+  }
+  .hero .flakes{position:absolute;inset:0;pointer-events:none;opacity:.55}
+  .hero .flakes i{
+    position:absolute;display:block;color:#BFDBFE;font-style:normal;line-height:1;
+    text-shadow:0 0 10px rgba(191,219,254,.5);
+  }
+  .hero > *{position:relative;z-index:1}
+  h1{margin:0;font-size:29px;line-height:1.22;letter-spacing:-0.035em;font-weight:800}
+  .dates{margin:8px 0 0;font-size:14px;color:#C7D9F2;font-variant-numeric:tabular-nums;font-weight:600}
+  .dates span{color:#8FB4E0;font-weight:500;margin-left:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chip{
+    display:inline-block;padding:5px 10px;border-radius:999px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+    font-size:12px;font-weight:600;color:#E8F1FE;backdrop-filter:blur(4px);
+  }
+  .chip b{font-weight:700;color:#fff}
+  /* ── TABS ───────────────────────────────── */
+  .tabbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(240,246,255,.9);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:9px 12px;
+  }
+  .tabs{display:flex;gap:4px;background:#E2ECFA;border-radius:12px;padding:4px}
+  .tabs button{
+    flex:1;appearance:none;border:0;background:transparent;cursor:pointer;
+    font-family:inherit;font-size:13.5px;font-weight:700;color:#5B7291;
+    padding:9px 4px;border-radius:9px;letter-spacing:-0.02em;
+    transition:background .18s,color .18s,box-shadow .18s;
+  }
+  .tabs button[aria-selected="true"]{
+    background:#fff;color:var(--blue);
+    box-shadow:0 1px 3px rgba(30,41,59,.14),0 0 0 1px rgba(37,99,235,.08);
+  }
+
+  main{padding:16px 14px 0}
+  .panel{display:none;animation:fade .22s ease}
+  .panel.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ── SECTION HEAD ───────────────────────── */
+  .sec-head{display:flex;align-items:center;gap:8px;margin:2px 4px 10px}
+  .sec-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.02em}
+  .sec-head .cnt{
+    font-size:11px;font-weight:700;color:var(--blue);
+    background:var(--blue-soft);padding:2px 7px;border-radius:999px;
+  }
+  .sec-note{margin:0 4px 12px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* ── CARD ───────────────────────────────── */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:0 1px 2px rgba(30,41,59,.04),0 8px 20px -14px rgba(30,41,59,.25);
+    padding:14px 14px 12px;margin-bottom:12px;
+  }
+
+  /* ── 핵심 시간 ──────────────────────────── */
+  .keytimes{
+    border-radius:var(--radius);margin-bottom:14px;overflow:hidden;
+    background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);
+    color:#fff;padding:13px 15px;
+    box-shadow:0 10px 24px -16px rgba(37,99,235,.9);
+  }
+  .keytimes h3{margin:0 0 9px;font-size:12px;font-weight:700;letter-spacing:.08em;color:#BFDBFE;text-transform:uppercase}
+  .kt{display:flex;align-items:baseline;gap:9px;padding:5px 0;font-size:13.5px}
+  .kt + .kt{border-top:1px solid rgba(255,255,255,.14)}
+  .kt time{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px;min-width:50px;letter-spacing:-0.02em}
+  .kt span{color:#DDEAFF}
+
+  /* ── DAY / TIMELINE ─────────────────────── */
+  .day-head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+  .day-no{
+    font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#fff;background:var(--navy);
+    padding:3px 8px;border-radius:6px;
+  }
+  .day-date{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .day-title{margin:8px 0 2px;font-size:17px;font-weight:800;letter-spacing:-0.03em;line-height:1.3}
+  .day-sub{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+
+  .events{position:relative;list-style:none;margin:6px 0 0;padding:0}
+  .events::before{
+    content:"";position:absolute;left:53px;top:13px;bottom:16px;width:2px;
+    background:linear-gradient(180deg,#C9DCF4 0%,#C9DCF4 84%,rgba(201,220,244,0) 100%);
+  }
+  .ev{display:grid;grid-template-columns:46px 16px 1fr;align-items:start;padding:6px 0}
+  .ev-time{
+    font-size:11.5px;font-weight:700;color:#7C8DA5;font-variant-numeric:tabular-nums;
+    text-align:right;padding-top:3px;padding-right:8px;letter-spacing:-0.02em;
+    white-space:nowrap;
+  }
+  .ev-dot{
+    width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid var(--blue);
+    margin:4px auto 0;box-shadow:0 0 0 3px #fff;position:relative;z-index:1;
+  }
+  .ev-body{padding-left:6px;min-width:0}
+  .ev-body p{margin:0;font-size:14px;line-height:1.45;font-weight:600}
+  .ev-body .note{margin-top:3px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
+  .ev.muted .ev-body p{color:#4A5A70;font-weight:500}
+
+  /* ── BADGES ─────────────────────────────── */
+  .badge{
+    display:inline-block;margin-top:5px;margin-right:5px;
+    font-size:10.5px;font-weight:700;letter-spacing:-0.01em;
+    padding:2px 7px;border-radius:6px;vertical-align:middle;
+  }
+  .b-done{background:var(--ok-bg);color:var(--ok)}
+  .b-warn{background:var(--warn-bg);color:var(--warn)}
+  .b-cand{background:#EAF1FB;color:#4B6285}
+  .b-set{background:#EEF2F7;color:#5B6B80}
+
+  /* ── STAY CARDS ─────────────────────────── */
+  .stay-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .stay-card h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.025em;line-height:1.35}
+  .stay-card .where{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .pill{flex:0 0 auto;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:999px;white-space:nowrap}
+  .p-done{background:var(--ok-bg);color:var(--ok)}
+  .p-warn{background:var(--warn-bg);color:var(--warn)}
+
+  .rows{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--line)}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:13px}
+  .row dt{color:var(--muted);font-weight:500;flex:0 0 auto}
+  .row dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+  .row dd small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;letter-spacing:0}
+
+  .alts{margin:11px 0 0;padding:11px 12px;background:#F7FAFF;border:1px solid #E6EFFB;border-radius:11px}
+  .alts h4{margin:0 0 7px;font-size:11.5px;font-weight:800;color:#4B6285;letter-spacing:.02em}
+  .alt{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;color:#3F5170}
+  .alt b{font-variant-numeric:tabular-nums;font-weight:700}
+  .alts .hint{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+  .tip{
+    display:flex;gap:8px;margin-top:10px;padding:9px 11px;border-radius:10px;
+    background:var(--warn-bg);color:#7C4A08;font-size:12.5px;line-height:1.5;
+  }
+  .tip.blue{background:#EFF6FF;color:#1E40AF}
+  .tip .ico{flex:0 0 auto;font-size:14px;line-height:1.35;width:14px;text-align:center}
+
+  /* ── 지도 링크 (작은 버튼) ──────────────── */
+  .maplink-sm{
+    display:inline-flex;align-items:center;gap:4px;margin-top:7px;
+    padding:6px 11px;min-height:34px;border-radius:8px;
+    background:#F1F7FF;border:1px solid #D7E5F9;color:#2563EB;
+    font-size:12px;font-weight:700;letter-spacing:-0.01em;text-decoration:none;
+  }
+  .maplink-sm:active{background:#E4EFFC}
+  .btn-map{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:12px;min-height:40px;border-radius:10px;
+    background:#F4F9FF;border:1px solid #D7E5F9;color:#2563EB;
+    font-size:13px;font-weight:700;text-decoration:none;letter-spacing:-0.01em;
+  }
+  .btn-map:active{background:#E7F0FD}
+
+  /* ── MAP LINKS ──────────────────────────── */
+  .maps{display:grid;gap:8px;margin-top:2px}
+  .map-link{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 13px;background:#fff;border:1px solid var(--line);border-radius:12px;
+    text-decoration:none;color:var(--navy);
+    box-shadow:0 1px 2px rgba(30,41,59,.04);
+  }
+  .map-link .l{display:flex;align-items:center;gap:10px;min-width:0}
+  .map-link .pin{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--blue-soft);
+    display:flex;align-items:center;justify-content:center;font-size:14px;
+  }
+  .map-link .t{font-size:13.5px;font-weight:700;letter-spacing:-0.02em}
+  .map-link .s{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:1px}
+  .map-link .arrow{flex:0 0 auto;color:#A7B8CE;font-size:15px;font-weight:700}
+  .map-link:active{background:#F7FAFF}
+
+  /* ── CHECKLIST ──────────────────────────── */
+  .prog{display:flex;align-items:center;gap:10px;margin:0 4px 12px}
+  .bar{flex:1;height:7px;border-radius:99px;background:#DDE9F8;overflow:hidden}
+  .bar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#60A5FA,#2563EB);transition:width .3s ease}
+  .prog .pct{font-size:12px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+  .check{
+    display:flex;gap:11px;align-items:flex-start;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:13px 13px;margin-bottom:9px;cursor:pointer;
+    transition:background .15s,border-color .15s;
+  }
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .box{
+    flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid #BFD3EC;
+    background:#fff;display:flex;align-items:center;justify-content:center;
+    margin-top:1px;transition:all .15s;
+  }
+  .box svg{width:12px;height:12px;opacity:0;transform:scale(.6);transition:all .15s}
+  .check .txt{min-width:0}
+  .check .t{font-size:14.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.4;display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .check .d{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .check input:checked ~ .box{background:var(--blue);border-color:var(--blue)}
+  .check input:checked ~ .box svg{opacity:1;transform:none}
+  .check input:checked ~ .txt .t{color:#94A3B8;text-decoration:line-through;text-decoration-thickness:1.5px}
+  .check input:checked ~ .txt .d{color:#A3B1C4}
+  .check:has(input:checked){background:#F8FBFF;border-color:#DCE7F5}
+  .check input:focus-visible ~ .box{outline:2px solid var(--blue);outline-offset:2px}
+
+  .reset{
+    display:block;margin:14px auto 0;background:none;border:0;padding:8px 12px;
+    font-family:inherit;font-size:12px;font-weight:600;color:#8A9BB2;cursor:pointer;
+    border-radius:8px;
+  }
+  .reset:active{background:#E6EFFB}
+
+  /* ── FOOTER ─────────────────────────────── */
+  .foot{
+    margin:22px 14px 0;padding:16px;border-radius:14px;
+    background:linear-gradient(180deg,#EEF5FF,#E4EEFC);
+    border:1px solid #DAE7F8;text-align:center;
+  }
+  .foot p{margin:0;font-size:12.5px;color:#4E6180;line-height:1.6}
+  .foot .big{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;letter-spacing:-0.02em}
+  .foot .stamp{margin-top:10px;font-size:11px;color:#8A9BB2;letter-spacing:.04em}
+
+  @media (min-width:481px){
+    body{background:#E8F0FB}
+    .wrap{box-shadow:0 0 0 1px #DAE7F8,0 24px 60px -30px rgba(30,41,59,.4);margin:0 auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="flakes" aria-hidden="true">
+      <i style="left:8%;top:14%;font-size:13px;opacity:.5">❄</i>
+      <i style="left:78%;top:8%;font-size:18px;opacity:.75">❄</i>
+      <i style="left:91%;top:46%;font-size:11px;opacity:.45">❄</i>
+      <i style="left:68%;top:62%;font-size:9px;opacity:.35">❄</i>
+      <i style="left:36%;top:6%;font-size:8px;opacity:.3">❄</i>
+    </div>
+    <h1>삿포로 가족여행</h1>
+    <p class="dates">2027. 2. 19 (금) – 2. 27 (토)<span>9일</span></p>
+    <div class="chips">
+      <span class="chip"><b>삿포로</b> 2/19–23</span>
+      <span class="chip"><b>도쿄</b> 2/23–27</span>
+      <span class="chip">가족 <b>8명</b></span>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="페이지 구역">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-itinerary" aria-controls="itinerary" aria-selected="true" data-target="itinerary">일정</button>
+      <button role="tab" id="tab-stay" aria-controls="stay" aria-selected="false" data-target="stay">숙소·이동</button>
+      <button role="tab" id="tab-check" aria-controls="check" aria-selected="false" data-target="check">체크리스트</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ══════════ 일정 ══════════ -->
+    <section class="panel on" id="itinerary" role="tabpanel" aria-labelledby="tab-itinerary">
+
+      <div class="keytimes">
+        <h3>예약사항</h3>
+        <div class="kt"><time>2/22 15:00</time><span>삿포로역 북쪽 출구 → 시카노유 셔틀</span></div>
+        <div class="kt"><time>2/23 10:00</time><span>호텔 시카노유 출발 → 삿포로역 셔틀</span></div>
+      </div>
+
+      <div class="sec-head"><h2>일정표</h2><span class="cnt">9일</span></div>
+      <p class="sec-note">항공·투어 인원(7명 → 8명)은 조정 중인 항목이라 함께 표시해 두었어요.</p>
+
+      <!-- DAY 1 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 1</span><span class="day-date">2.19 (금)</span></div>
+        <h3 class="day-title">삿포로 도착</h3>
+        <p class="day-sub">인천 5명 · 토론토 1명 · 현지 2명, 시내 숙소에서 합류</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">2/18</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>토론토 1명 출발</p>
+              <p class="note">2/18 토론토 출발 → 2/19 삿포로 도착</p>
+              <span class="badge b-cand">항공 후보</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">15:15</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>인천 출발 (5명)</p>
+              <p class="note">진에어 15:15 → 신치토세 18:00 도착 기준</p>
+              <span class="badge b-cand">발권 전</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">18:00</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>신치토세 공항 → 삿포로 시내</p>
+              <p class="note">JR 쾌속 에어포트로 삿포로역까지</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">저녁</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>뉴 오타니 인 삿포로 체크인</p>
+              <p class="note">2/19–22 · 3박 · 시내 숙소</p>
+              <span class="badge b-warn">예약중 (7명)</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 2</span><span class="day-date">2.20 (토)</span></div>
+        <h3 class="day-title">비에이 1일 투어</h3>
+        <p class="day-sub">엔데이트립 1일 투어 · 눈 덮인 비에이·후라노</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">오전</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>비에이 1일 투어 출발</p>
+              <p class="note">7명 예약 완료 · ₩387,750 (여기어때)</p>
+              <span class="badge b-done">예약 완료</span><span class="badge b-warn">8명 조정 필요</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">저녁</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로 복귀 · 자유 시간</p>
+              <p class="note">폭설 시 3시간 지연 사례 있음 — 무료취소 조건 확인</p>
+            </div>
+          </li>
+        </ul>
+        <div class="tip"><span class="ico">🎫</span><span><b>준페이 신청</b> — 투어 4일 전(2/16)까지 엔데이트립 카카오채널로 <b>[2/20 · 예약자명 · 준페이 · 8명]</b> 전달.</span></div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 3</span><span class="day-date">2.21 (일)</span></div>
+        <h3 class="day-title">오타루 당일치기</h3>
+        <p class="day-sub">운하 · 오르골당 · 먹거리 골목</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">오전</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로 → 오타루</p>
+              <p class="note">JR로 이동, 당일 왕복</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">낮</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>오타루 운하 산책 · 오르골당</p>
+              <p class="note">점심은 오타루 먹거리 골목에서</p>
+              <a class="maplink-sm" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B0%8F%E6%A8%BD%E9%81%8B%E6%B2%B3" target="_blank" rel="noopener">📍 오타루 운하 지도 ↗</a>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">저녁</span><span class="ev-dot"></span>
+            <div class="ev-body"><p>삿포로 복귀</p></div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 4</span><span class="day-date">2.22 (월)</span></div>
+        <h3 class="day-title">조잔케이 온천</h3>
+        <p class="day-sub">시내 체크아웃 → 호텔 시카노유 1박</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">오전</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>시내 숙소 체크아웃</p>
+              <p class="note">체크아웃 후 시내에서 점심</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">15:00</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로역 북쪽 출구 → 셔틀 탑승</p>
+              <p class="note">호텔 시카노유 무료 셔틀 (7명 접수)</p>
+              <span class="badge b-done">셔틀 접수</span><span class="badge b-warn">8명 조정 필요</span>
+              <a class="maplink-sm" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E9%A7%85%20%E5%8C%97%E5%8F%A3" target="_blank" rel="noopener">📍 북쪽 출구 지도 ↗</a>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">16:30</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>호텔 시카노유 체크인</p>
+              <p class="note">조식·석식 2식 포함 · 아고다 1803855663</p>
+              <a class="maplink-sm" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E3%81%AE%E6%B9%AF" target="_blank" rel="noopener">📍 시카노유 지도 ↗</a>
+            </div>
+          </li>
+        </ul>
+        <div class="tip blue"><span class="ico">♨️</span><span>셔틀은 <b>15:00 정시</b> 출발 — 10분 전 도착 권장. 노천온천은 체크인 직후부터 이용.</span></div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 5</span><span class="day-date">2.23 (화)</span></div>
+        <h3 class="day-title">삿포로 → 도쿄</h3>
+        <p class="day-sub">셔틀 → 삿포로역 → 신치토세 → 도쿄</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">10:00</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>호텔 시카노유 출발 (무료 셔틀)</p>
+              <p class="note">조식 후 로비에서 모이기</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">11:00</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로역 도착 → 신치토세 공항 이동</p>
+              <p class="note">JR 쾌속 에어포트 이용</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">오후</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로 → 도쿄</p>
+              <p class="note">ANA 13:30 / 20:30 · JAL 21:15 중 선택</p>
+              <span class="badge b-cand">발권 전</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">밤</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>도쿄 숙소 도착</p>
+              <p class="note">도쿄 자택 · 숙박비 없음</p>
+              <span class="badge b-done">무료 숙박</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- DAY 6-8 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 6–8</span><span class="day-date">2.24 (수) – 2.26 (금)</span></div>
+        <h3 class="day-title">도쿄 자유 일정</h3>
+        <p class="day-sub">쇼핑 · 먹거리 · 가족 시간</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">3일</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>정해진 일정 없이 자유롭게</p>
+              <p class="note">2/25 저녁에는 가족 저녁식사로 모이면 좋아요</p>
+            </div>
+          </li>
+        </ul>
+      </article>
+
+      <!-- DAY 9 -->
+      <article class="card">
+        <div class="day-head"><span class="day-no">DAY 9</span><span class="day-date">2.27 (토)</span></div>
+        <h3 class="day-title">귀국</h3>
+        <p class="day-sub">인천 5명 · 토론토 1명 각자 출발</p>
+        <ul class="events">
+          <li class="ev">
+            <span class="ev-time">낮</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>도쿄 → 인천 (5명)</p>
+              <p class="note">제주항공 12:05 기준 후보</p>
+              <span class="badge b-cand">발권 전</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">이날</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>도쿄 → 토론토 (1명)</p>
+              <span class="badge b-cand">발권 전</span>
+            </div>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ══════════ 숙소·이동 ══════════ -->
+    <section class="panel" id="stay" role="tabpanel" aria-labelledby="tab-stay">
+      <div class="sec-head"><h2>숙소</h2></div>
+      <p class="sec-note">금액은 조회 시점 기준 총액이며, 아직 확정되지 않은 항목은 배지로 구분했어요.</p>
+
+      <!-- 시내 숙소 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>뉴 오타니 인 삿포로</h3>
+            <p class="where">삿포로 시내 · 2/19–22 · 3박 · 8명</p>
+          </div>
+          <span class="pill p-warn">예약중 7명</span>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>현재 예약</dt><dd>2인실 + 5인실<small>≈ ₩1,195,800 · 7명</small></dd></div>
+          <div class="row"><dt>8명 전환 (5+3)</dt><dd>₩1,327,342<small>트립닷컴 기준 · 부킹닷컴 ₩1,367,505</small></dd></div>
+          <div class="row"><dt>위치</dt><dd>삿포로역 도보 7–8분<small>오도리역 3분</small></dd></div>
+        </dl>
+        <div class="tip"><span class="ico">⚠️</span><span>4~5인실은 전 채널 매진 — <b>5인실은 절대 취소하지 않기</b>. 2인실만 3인실로 교체하면 8명이 됩니다.</span></div>
+        <div class="alts">
+          <h4>비교 후보 (8명 총액)</h4>
+          <div class="alt"><span>산그란</span><b>₩1,730,736</b></div>
+          <div class="alt"><span>코코 오도리</span><b>₩1,730,946</b></div>
+          <div class="alt"><span>그랑벨</span><b>₩1,844,043</b></div>
+          <p class="hint">뉴 오타니 5+3이 가장 저렴하고, 이미 예약을 잡아 둔 상태예요.</p>
+        </div>
+        <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%BF%E3%83%8B%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">📍 구글 지도에서 열기 ↗</a>
+      </article>
+
+      <!-- 온천 숙소 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>호텔 시카노유</h3>
+            <p class="where">조잔케이 온천 · 2/22 1박 · 7명</p>
+          </div>
+          <span class="pill p-done">예약 완료</span>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>예약번호</dt><dd>1803855663<small>아고다</small></dd></div>
+          <div class="row"><dt>요금</dt><dd>₩727,694<small>7명 · 조식·석식 2식 포함</small></dd></div>
+          <div class="row"><dt>셔틀</dt><dd>2/22 15:00 픽업<small>2/23 10:00 출발 · 왕복 접수</small></dd></div>
+        </dl>
+        <div class="tip"><span class="ico">⚠️</span><span>숙박·셔틀 모두 7명 기준 — 8명 조정과 추가 요금 확인 필요 (8명 환산 약 83만 원대).</span></div>
+        <a class="btn-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E3%81%AE%E6%B9%AF" target="_blank" rel="noopener">📍 구글 지도에서 열기 ↗</a>
+      </article>
+
+      <!-- 항공 -->
+      <article class="card stay-card">
+        <div class="stay-top">
+          <div>
+            <h3>항공권</h3>
+            <p class="where">발권 전 · 특가 체크 중</p>
+          </div>
+          <span class="pill p-warn">미발권</span>
+        </div>
+        <dl class="rows">
+          <div class="row"><dt>인천 5명</dt><dd>1인 59–65만 원대<small>분리발권 유력 · 2/19·2/23·2/27 세 구간</small></dd></div>
+          <div class="row"><dt>토론토 1명</dt><dd>에어캐나다 오픈조 등<small>2/18 출발 · 2/23 삿포로→도쿄 · 2/27 도쿄→토론토</small></dd></div>
+        </dl>
+        <div class="tip blue"><span class="ico">✈️</span><span>가격이 자주 바뀌어 매일 오전 10:30 특가를 확인하고 있어요. 최저가가 나오면 바로 알려드릴게요.</span></div>
+      </article>
+
+      <div class="sec-head" style="margin-top:20px"><h2>이동 & 지도</h2></div>
+      <div class="maps">
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E9%A7%85%20%E5%8C%97%E5%8F%A3" target="_blank" rel="noopener">
+          <span class="l"><span class="pin">🚏</span><span><span class="t">삿포로역 북쪽 출구</span><span class="s">2/22 15:00 시카노유 셔틀 탑승</span></span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9B%E3%83%86%E3%83%AB%E9%B9%BF%E3%81%AE%E6%B9%AF" target="_blank" rel="noopener">
+          <span class="l"><span class="pin">♨️</span><span><span class="t">호텔 시카노유</span><span class="s">조잔케이 온천 · 2/22 1박</span></span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%AA%E3%83%BC%E3%82%BF%E3%83%8B%E3%82%A4%E3%83%B3%E6%9C%AD%E5%B9%8C" target="_blank" rel="noopener">
+          <span class="l"><span class="pin">🏨</span><span><span class="t">뉴 오타니 인 삿포로</span><span class="s">시내 숙소 · 2/19–22</span></span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%8D%83%E6%AD%B3%E7%A9%BA%E6%B8%AF" target="_blank" rel="noopener">
+          <span class="l"><span class="pin">🛫</span><span><span class="t">신치토세 공항</span><span class="s">2/19 도착 · 2/23 출발</span></span></span>
+          <span class="arrow">›</span>
+        </a>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%BE%8E%E7%91%9B" target="_blank" rel="noopener">
+          <span class="l"><span class="pin">🌲</span><span><span class="t">비에이</span><span class="s">2/20 1일 투어</span></span></span>
+          <span class="arrow">›</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════ 체크리스트 ══════════ -->
+    <section class="panel" id="check" role="tabpanel" aria-labelledby="tab-check">
+      <div class="sec-head"><h2>가족 체크리스트</h2></div>
+      <p class="sec-note">항목을 눌러 체크하세요. 이 기기에 자동 저장돼요.</p>
+      <div class="prog">
+        <div class="bar"><i id="bar"></i></div>
+        <span class="pct" id="pct">0 / 5</span>
+      </div>
+
+      <div id="checks">
+        <label class="check">
+          <input type="checkbox" data-key="spike">
+          <span class="box"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 6.2 4.4 9 10.5 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">
+            <span class="t">❄️ 도시형 아이젠</span>
+            <span class="d">2월 삿포로는 빙판길이 많아요. 낙상 예방을 위해 신발에 끼우는 아이젠을 꼭 챙기세요.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-key="insurance">
+          <span class="box"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 6.2 4.4 9 10.5 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">
+            <span class="t">🛡️ 해외여행자보험 가입</span>
+            <span class="d">8명 전원 가입. 겨울 삿포로는 골절·감기 대비가 특히 중요해요.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-key="pax">
+          <span class="box"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 6.2 4.4 9 10.5 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">
+            <span class="t">👥 7명 → 8명 인원 조정</span>
+            <span class="d">시카노유 숙박·셔틀과 비에이 투어 모두 7명 기준이에요. 추가 1명 요금과 가능 여부 확인.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-key="junpei">
+          <span class="box"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 6.2 4.4 9 10.5 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">
+            <span class="t">🍤 비에이 투어 준페이 신청</span>
+            <span class="d">투어 4일 전(2/16)까지 엔데이트립 카카오채널로 신청. 예약 확정 카톡을 받은 뒤 진행.</span>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" data-key="flights">
+          <span class="box"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 6.2 4.4 9 10.5 2.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="txt">
+            <span class="t">✈️ 항공권 발권 &amp; 시내 숙소 확정</span>
+            <span class="d">인천 5명·토론토 1명 항공권 발권, 뉴 오타니 5+3(2인실→3인실) 전환.</span>
+          </span>
+        </label>
+      </div>
+
+      <button class="reset" id="reset" type="button">체크 초기화</button>
+    </section>
+
+    <div class="foot">
+      <p class="big">8명 모두 즐거운 여행 되세요 ❄️</p>
+      <p>2027년 2월 19일 – 27일 · 삿포로 &amp; 도쿄</p>
+      <p class="stamp">가족 여행 안내 · 2026. 12. 2 기준</p>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  /* ── 탭 전환 ── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs button'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+  function show(id, push){
+    tabs.forEach(function(b){
+      var on = b.dataset.target === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
+    if(push !== false && history.replaceState){ history.replaceState(null, '', '#' + id); }
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){ show(b.dataset.target); });
+  });
+
+  var initial = (location.hash || '').replace('#','');
+  if(initial && document.getElementById(initial) && document.getElementById(initial).classList.contains('panel')) show(initial, false);
+
+  /* ── 체크리스트 저장 ── */
+  var KEY = 'sapporo-family-trip-2027-checklist';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checks input[type=checkbox]'));
+  var bar = document.getElementById('bar');
+  var pct = document.getElementById('pct');
+
+  function load(){
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ saved = {}; }
+    boxes.forEach(function(b){ b.checked = !!saved[b.dataset.key]; });
+    paint();
+  }
+  function save(){
+    var data = {};
+    boxes.forEach(function(b){ data[b.dataset.key] = b.checked; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch(e){}
+  }
+  function paint(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    bar.style.width = Math.round(done / boxes.length * 100) + '%';
+    pct.textContent = done + ' / ' + boxes.length;
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ save(); paint(); });
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    save(); paint();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
