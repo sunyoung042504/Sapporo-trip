@@ -236,13 +236,12 @@
   }
   .map-card h3 .mh{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#8496AC;letter-spacing:0}
   .map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid #DCE7F5;background:#E8F0FA}
-  #stayMap{height:340px;width:100%;background:#E8F0FA;z-index:1}
+  #stayMap{height:340px;width:100%;background:#F1F4F8;z-index:1}
   #stayMap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
   .map-shield{
-    position:absolute;inset:0;z-index:400;border:0;padding:0;cursor:pointer;
-    display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
-    background:linear-gradient(180deg,rgba(232,240,250,0) 55%,rgba(15,23,42,.28));
-    font-family:inherit;
+    position:absolute;inset:0;z-index:400;border:0;padding:8px 8px 0 0;cursor:pointer;
+    display:flex;align-items:flex-start;justify-content:flex-end;
+    background:none;font-family:inherit;
   }
   .map-shield span{
     background:rgba(23,32,51,.87);color:#fff;font-size:11px;font-weight:700;
@@ -251,7 +250,7 @@
   }
   .map-shield[hidden]{display:none}
   .map-lock{
-    position:absolute;right:8px;bottom:8px;z-index:400;cursor:pointer;
+    position:absolute;right:8px;top:8px;z-index:400;cursor:pointer;
     border:1px solid rgba(255,255,255,.55);background:rgba(23,32,51,.8);color:#fff;
     font-family:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;
     letter-spacing:-0.02em;
@@ -1166,9 +1165,9 @@
     doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25
   });
   map.setView([43.0632, 141.3532], 15);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-    maxZoom: 20, subdomains: 'abcd',
-    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    attribution: 'Tiles &copy; Esri — Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
   }).addTo(map);
 
   var HOTELS = [
