@@ -291,6 +291,15 @@
   .pin-s.biei{border-color:#E11D48}
   .pin-s.shika{border-color:#0F766E}
   .pin-s.air{border-color:#D97706}
+  .map-callout{
+    background:rgba(255,255,255,.97);border:1px solid #CBD9EC;border-radius:9px;
+    box-shadow:0 2px 9px rgba(15,23,42,.14);padding:5px 8px 6px;
+    font-family:inherit;font-size:10px;line-height:1.45;color:#33517A;letter-spacing:-0.02em;
+    white-space:nowrap;text-align:left;
+  }
+  .map-callout b{display:block;font-size:11px;font-weight:800;color:#1E293B;letter-spacing:-0.02em}
+  .leaflet-tooltip-bottom.map-callout::before,.leaflet-tooltip-left.map-callout::before,
+  .leaflet-tooltip-right.map-callout::before,.leaflet-tooltip-top.map-callout::before{opacity:.97}
   .leaflet-popup-content{font-family:inherit;font-size:11.5px;line-height:1.5;letter-spacing:-0.02em;margin:8px 11px}
   .leaflet-popup-content b{font-weight:800;color:#1E293B}
   .leaflet-popup-content .pop-sub{display:block;color:#64748B;font-size:10.5px;margin-top:2px}
@@ -520,7 +529,7 @@
           <li><span class="lg-item"><i class="lg shika"></i>시카노유 셔틀</span></li>
           <li><span class="lg-item"><i class="lg air"></i>공항버스</span></li>
         </ul>
-        <p class="map-note">OpenStreetMap 지도이고, 핀 좌표는 구글맵에서 확인했어요. 작은 핀을 누르면 이름이 뜨고, 1~4번 핀은 숙소 카드로 이동해요.</p>
+        <p class="map-note">핀 좌표는 구글맵에서 확인했어요. 1~4번은 숙소 카드로 이동하고, 역·탑승지 핀을 누르면 이름이 떠요. 지도를 탭하면 확대·이동할 수 있어요.</p>
       </div>
 
       <!-- 공항 교통 비교 -->
@@ -1156,8 +1165,9 @@
     doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25
   });
   map.setView([43.0632, 141.3532], 15);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; OpenStreetMap'
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+    maxZoom: 20, subdomains: 'abcd',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
   }).addTo(map);
 
   var HOTELS = [
@@ -1167,9 +1177,9 @@
     {n:4, id:'cand-4', name:'4 삿포로 산그란 호텔', ll:[43.06136,141.35122], sub:'3박 ₩1,800,000 · 오도리공원 도보 1분'}
   ];
   var OTHERS = [
-    {kind:'st',    size:20, name:'삿포로역',            sub:'JR·지하철 · 공항 쾌속 37분', ll:[43.06866,141.35076]},
-    {kind:'st',    size:20, name:'오도리역',            sub:'지하철 3개 노선',            ll:[43.06035,141.35372]},
-    {kind:'st',    size:20, name:'스스키노역',          sub:'지하철 · 번화가',            ll:[43.05545,141.35331]},
+    {kind:'st',    size:20, name:'삿포로역',            sub:'JR·지하철 · 공항 쾌속 37분', ll:[43.06866,141.35076], label:'<b>삿포로역</b>시카노유 셔틀 · 북쪽 출구', dir:'bottom'},
+    {kind:'st',    size:20, name:'오도리역',            sub:'지하철 3개 노선',            ll:[43.06035,141.35372], label:'<b>오도리역</b>비에이 집결 · 31번 출구<br>공항버스 정류장', dir:'bottom'},
+    {kind:'st',    size:20, name:'스스키노역',          sub:'지하철 · 번화가',            ll:[43.05545,141.35331], label:'<b>스스키노역</b>공항버스 정류장', dir:'left'},
     {kind:'biei',  size:20, name:'비에이 투어 집결지',  sub:'오도리역 31번 출구 앞 공원 · 2/20 08:10', ll:[43.06166,141.35528]},
     {kind:'shika', size:20, name:'시카노유 셔틀 탑승',  sub:'삿포로역 북쪽 출구 · 2/22 15:00', ll:[43.06974,141.35071], dx:-8, dy:-7},
     {kind:'air',   size:16, name:'오도리공원 정류장',   sub:'공항 리무진 ¥1,500 · 산그란 도보 4분', ll:[43.06073,141.35356], dx:-11, dy:-10},
@@ -1201,6 +1211,12 @@
       title: o.name, alt: o.name, riseOnHover: true
     }).addTo(map);
     m.bindPopup('<b>'+o.name+'</b><span class="pop-sub">'+o.sub+'</span>', {closeButton:false});
+    if(o.label){
+      m.bindTooltip(o.label, {
+        permanent:true, direction:o.dir || 'top', className:'map-callout', opacity:1,
+        interactive:false, offset:o.dir === 'left' ? [-10,0] : o.dir === 'bottom' ? [0,10] : [0,-10]
+      });
+    }
     pts.push(o.ll);
   });
 
