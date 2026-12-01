@@ -483,7 +483,7 @@
 
   /* ── WE FAMILY WISHLIST ─────────────────── */
   .wish{
-    margin:20px 0 0;background:#fff;border:1px solid var(--line);border-radius:18px;
+    margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;
     padding:16px 14px 14px;
     box-shadow:0 1px 2px rgba(30,41,59,.04),0 12px 26px -20px rgba(30,41,59,.3);
   }
@@ -1313,7 +1313,40 @@
 
     <!-- ══════════ 체크리스트 ══════════ -->
     <section class="panel" id="check" role="tabpanel" aria-labelledby="tab-check">
-      <div class="sec-head"><h2>가족 체크리스트</h2></div>
+      <!-- 우리 가족 위시리스트 (Google Sheets 실시간 공유) -->
+      <div class="wish" id="wish">
+        <div class="wish-head">
+          <h3>📝 우리 가족 위시리스트</h3>
+          <span class="wish-live">실시간 공유</span>
+        </div>
+        <p class="wish-sub">가고 싶은 식당, 사고 싶은 것, 가볼 곳을 자유롭게 적어 주세요. 적으면 가족 모두 화면에 바로 떠요.</p>
+
+        <div class="wish-cats" role="group" aria-label="카테고리 선택">
+          <button type="button" class="wcat on" data-cat="식당" aria-pressed="true">🍽️ 식당</button>
+          <button type="button" class="wcat" data-cat="가볼 곳" aria-pressed="false">📍 가볼 곳</button>
+          <button type="button" class="wcat" data-cat="쇼핑" aria-pressed="false">🛍️ 쇼핑</button>
+          <button type="button" class="wcat" data-cat="기타" aria-pressed="false">💬 기타</button>
+        </div>
+
+        <div class="wrow">
+          <input id="wAuthor" type="text" maxlength="16" placeholder="이름 (예: 선영)" autocomplete="off" aria-label="이름">
+          <input id="wTitle" type="text" maxlength="80" placeholder="어디 / 무엇 (예: 징기스칸 다루마)" autocomplete="off" aria-label="어디 / 무엇">
+        </div>
+        <input id="wMemo" type="text" maxlength="300" placeholder="메모나 링크 (선택)" autocomplete="off" aria-label="메모나 링크">
+
+        <button class="wish-add" id="wishAdd" type="button">➕ 리스트에 추가하기</button>
+        <p class="wish-msg" id="wishMsg" role="status" aria-live="polite"></p>
+
+        <div class="wish-list-head">
+          <span>등록된 목록 <b id="wishCount">0</b></span>
+          <button class="wish-refresh" id="wishRefresh" type="button">↻ 새로고침</button>
+        </div>
+        <div class="wish-list" id="wishList">
+          <p class="wish-empty">목록을 불러오는 중…</p>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:22px"><h2>가족 체크리스트</h2></div>
       <p class="sec-note">항목을 눌러 체크하세요. 이 기기에 자동 저장돼요.</p>
       <div class="prog">
         <div class="bar"><i id="bar"></i></div>
@@ -1377,39 +1410,6 @@
       </div>
 
       <button class="reset" id="reset" type="button">체크 초기화</button>
-
-      <!-- 우리 가족 위시리스트 (Google Sheets 실시간 공유) -->
-      <div class="wish" id="wish">
-        <div class="wish-head">
-          <h3>📝 우리 가족 위시리스트</h3>
-          <span class="wish-live">실시간 공유</span>
-        </div>
-        <p class="wish-sub">가고 싶은 식당, 사고 싶은 것, 가볼 곳을 자유롭게 적어 주세요. 적으면 가족 모두 화면에 바로 떠요.</p>
-
-        <div class="wish-cats" role="group" aria-label="카테고리 선택">
-          <button type="button" class="wcat on" data-cat="식당" aria-pressed="true">🍽️ 식당</button>
-          <button type="button" class="wcat" data-cat="가볼 곳" aria-pressed="false">📍 가볼 곳</button>
-          <button type="button" class="wcat" data-cat="쇼핑" aria-pressed="false">🛍️ 쇼핑</button>
-          <button type="button" class="wcat" data-cat="기타" aria-pressed="false">💬 기타</button>
-        </div>
-
-        <div class="wrow">
-          <input id="wAuthor" type="text" maxlength="16" placeholder="이름 (예: 선영)" autocomplete="off" aria-label="이름">
-          <input id="wTitle" type="text" maxlength="80" placeholder="어디 / 무엇 (예: 징기스칸 다루마)" autocomplete="off" aria-label="어디 / 무엇">
-        </div>
-        <input id="wMemo" type="text" maxlength="300" placeholder="메모나 링크 (선택)" autocomplete="off" aria-label="메모나 링크">
-
-        <button class="wish-add" id="wishAdd" type="button">➕ 리스트에 추가하기</button>
-        <p class="wish-msg" id="wishMsg" role="status" aria-live="polite"></p>
-
-        <div class="wish-list-head">
-          <span>등록된 목록 <b id="wishCount">0</b></span>
-          <button class="wish-refresh" id="wishRefresh" type="button">↻ 새로고침</button>
-        </div>
-        <div class="wish-list" id="wishList">
-          <p class="wish-empty">목록을 불러오는 중…</p>
-        </div>
-      </div>
     </section>
 
     <div class="foot">
