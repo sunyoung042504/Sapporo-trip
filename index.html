@@ -282,8 +282,8 @@
   .pc.plus .plabel{background:#0F766E}
   .pc.minus .plabel{background:#B45309}
   .pc ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:12.5px;line-height:1.45}
-  .pc li{display:flex;gap:6px;padding-left:1px}
-  .pc li::before{flex:0 0 auto;font-weight:800}
+  .pc li{position:relative;padding-left:16px}
+  .pc li::before{position:absolute;left:0;top:0;font-weight:800}
   .pc.plus li{color:#134E48}
   .pc.plus li::before{content:"✓";color:#0F766E}
   .pc.minus li{color:#7C4A08}
