@@ -44,6 +44,9 @@ function doPost(e) {
 
 function sheet() {
   var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  try {
+    if (ss.getSpreadsheetTimeZone() !== 'Asia/Seoul') ss.setSpreadsheetTimeZone('Asia/Seoul');
+  } catch (tzErr) {}
   var sh = ss.getSheetByName(SHEET_NAME) || ss.getActiveSheet();
   if (sh.getLastRow() === 0) {
     sh.getRange(1, 1, 1, 6).setValues([['id', 'category', 'author', 'title', 'memo', 'created_at']]);
