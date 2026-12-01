@@ -151,7 +151,24 @@
   .ev-body{padding-left:6px;min-width:0}
   .ev-body p{margin:0;font-size:14px;line-height:1.45;font-weight:600}
   .ev-body .note{margin-top:3px;font-size:12.5px;font-weight:400;color:var(--muted);line-height:1.5}
+  .ev-body p .badge{margin-top:0;margin-left:3px;font-size:10px;padding:1px 6px;vertical-align:1px}
   .ev.muted .ev-body p{color:#4A5A70;font-weight:500}
+
+  /* ── DAY 2 투어 코스 칩 ─────────────────── */
+  .course-lead{margin:11px 0 0;font-size:11px;font-weight:800;letter-spacing:.05em;color:#7C8DA5}
+  .course-lead span{font-weight:700;color:#A7B4C6;margin-left:5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .course-chips{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 2px}
+  .cchip{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:4px 9px 4px 5px;border-radius:999px;
+    background:#F2F7FE;border:1px solid #DCE8F8;color:#2F4A70;
+    font-size:11.5px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .cchip i{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:15px;height:15px;border-radius:50%;background:#2563EB;color:#fff;
+    font-style:normal;font-size:9.5px;font-weight:800;line-height:1;
+  }
 
   /* ── BADGES ─────────────────────────────── */
   .badge{
@@ -835,27 +852,74 @@
       <article class="card">
         <div class="day-head"><span class="day-no">DAY 2</span><span class="day-date">2.20 (토)</span></div>
         <h3 class="day-title">비에이 1일 투어</h3>
-        <p class="day-sub">엔데이트립 1일 투어 · 눈 덮인 비에이·후라노</p>
+        <p class="day-sub">엔데이트립 1일 투어 · 겨울 코스(12~3월) · 오도리역 31번 출구 08:10 집결</p>
+
+        <p class="course-lead">겨울 코스 순서<span>5곳 · 08:10 → 18:30</span></p>
+        <div class="course-chips">
+          <span class="cchip"><i>1</i>스나가와 휴게소</span>
+          <span class="cchip"><i>2</i>크리스마스 나무</span>
+          <span class="cchip"><i>3</i>비에이역 점심</span>
+          <span class="cchip"><i>4</i>흰수염 폭포</span>
+          <span class="cchip"><i>5</i>탁신관 자작나무 숲</span>
+        </div>
+
         <ul class="events">
           <li class="ev">
-            <span class="ev-time">오전</span><span class="ev-dot"></span>
+            <span class="ev-time">08:10</span><span class="ev-dot"></span>
             <div class="ev-body">
-              <p>비에이 1일 투어 출발</p>
-              <p class="note">엔데이트립 1일 투어 · 8명 기준 (여기어때 예약)</p>
+              <p>오도리역 31번 출구 앞 공원 집결</p>
+              <p class="note">'Ndaytrip' 깃발·피켓을 든 가이드를 찾으면 돼요 · 08:30 정시 출발(겨울 12~3월). 늦으면 기다려 주지 않아요.</p>
               <span class="badge b-done">예약 완료</span><span class="badge b-cand">8명 기준</span>
             </div>
           </li>
           <li class="ev">
-            <span class="ev-time">저녁</span><span class="ev-dot"></span>
+            <span class="ev-time">09:40</span><span class="ev-dot"></span>
             <div class="ev-body">
-              <p>삿포로 복귀 · 자유 시간</p>
-              <p class="note">폭설 시 3시간 지연 사례 있음 — 무료취소 조건 확인</p>
+              <p>스나가와 하이웨이 오아시스 휴게소</p>
+              <p class="note">약 20분 · 화장실·간식. 르타오·롯카테이·키타카로 디저트가 모여 있어요.</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">11:30</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>크리스마스 나무 <span class="badge b-set">40분</span></p>
+              <p class="note">이 코스에서 가장 긴 40분. 눈 덮인 밭 한가운데 선 나무 한 그루 — 밭에 들어가지 말고 길가에서 찍어요.</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">12:20</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>비에이역 자유 점심 <span class="badge b-set">1시간 10분</span></p>
+              <p class="note">준페이 예약 대행 가능 · 대기가 길면 도시락으로 바뀔 수 있어요. 준페이는 현금 결제.</p>
+              <span class="badge b-warn">준페이 예약 예정</span>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">13:50</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>흰수염 폭포 <span class="badge b-set">30분</span></p>
+              <p class="note">다리 위에서 내려다보는 구도 · 겨울엔 다리·보도가 얼어 미끄러워요.</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">15:00</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>탁신관 · 자작나무 숲 <span class="badge b-set">40분</span></p>
+              <p class="note">마에다 신조 사진 갤러리(무료 · 겨울 10:00~16:00, 마지막 입장 15:45)와 자작나무 숲 산책.</p>
+            </div>
+          </li>
+          <li class="ev">
+            <span class="ev-time">15:40</span><span class="ev-dot"></span>
+            <div class="ev-body">
+              <p>삿포로로 이동 → 18:30 오도리역 하차</p>
+              <p class="note">집결지와 같은 오도리역 31번 출구에 내려줘요 · 폭설이면 3시간 지연 사례도 있어요.</p>
             </div>
           </li>
         </ul>
         <p class="resv"><span class="ri">🎫</span><span><b>투어</b> 엔데이트립 비에이 1일 투어<span class="sep">·</span>8명 예약 완료 · 준페이는 2/16까지 신청</span></p>
         <p class="meal"><span class="mi">🍽️</span><span><b>점심</b> 준페이 (예약 예정)<span class="sep">·</span><b>저녁</b> 시내 복귀 후 자유</span></p>
         <div class="tip"><span class="ico">🎫</span><span><b>준페이 신청</b> — 투어 4일 전(2/16)까지 엔데이트립 카카오채널로 <b>[2/20 · 예약자명 · 준페이 · 8명]</b> 전달.</span></div>
+        <div class="tip blue"><span class="ico">❄️</span><span><b>겨울 코스 5곳엔 청의 호수·사계채의 언덕·닝구르테라스가 없어요</b> — 여름·가을 코스와 달라요(현장 상황에 따라 순서·코스는 바뀔 수 있어요). 청의 호수는 2월 17:30 점등이라 18:30 하차인 이 투어로는 못 봐요. 왕복 4시간 가까운 산길이니 멀미약·목베개, 방수 신발·핫팩을 챙기면 좋아요.</span></div>
       </article>
 
       <!-- DAY 3 -->
