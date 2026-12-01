@@ -10,6 +10,7 @@
 <meta property="og:description" content="8명 가족 여행 · 숙소 후보 · 체크리스트">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
   :root{
     --ice:#F0F6FF;
@@ -224,6 +225,95 @@
   .map-link .arrow{flex:0 0 auto;color:#A7B8CE;font-size:15px;font-weight:700}
   .map-link:active{background:#F7FAFF}
 
+  /* ── 지도 · 공항 교통 ──────────────────── */
+  .map-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 12px 13px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(30,41,59,.04),0 8px 20px -14px rgba(30,41,59,.25);
+  }
+  .map-card h3{
+    margin:0 0 8px;font-size:13px;font-weight:800;color:#334155;letter-spacing:-0.01em;
+    display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
+  }
+  .map-card h3 .mh{font-size:10.5px;font-weight:700;color:#8496AC;letter-spacing:0}
+  .map-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid #DCE7F5;background:#E8F0FA}
+  #stayMap{height:300px;width:100%;background:#E8F0FA;z-index:1}
+  #stayMap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.75)}
+  .map-shield{
+    position:absolute;inset:0;z-index:400;border:0;padding:0;cursor:pointer;
+    display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;
+    background:linear-gradient(180deg,rgba(232,240,250,0) 55%,rgba(15,23,42,.28));
+    font-family:inherit;
+  }
+  .map-shield span{
+    background:rgba(23,32,51,.87);color:#fff;font-size:11px;font-weight:700;
+    padding:6px 11px;border-radius:999px;box-shadow:0 2px 8px rgba(15,23,42,.3);
+    letter-spacing:-0.02em;
+  }
+  .map-shield[hidden]{display:none}
+  .map-lock{
+    position:absolute;right:8px;bottom:8px;z-index:400;cursor:pointer;
+    border:1px solid rgba(255,255,255,.55);background:rgba(23,32,51,.8);color:#fff;
+    font-family:inherit;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:999px;
+    letter-spacing:-0.02em;
+  }
+  .map-lock[hidden]{display:none}
+  .map-legend{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:700;color:#33517A}
+  .map-legend li{display:flex}
+  .map-legend button,.map-legend .lg-item{
+    display:inline-flex;align-items:center;gap:4px;border:1px solid #DCE7F5;background:#F6FAFF;
+    border-radius:999px;padding:4px 8px 4px 5px;font:inherit;color:#33517A;cursor:pointer;letter-spacing:-0.02em;
+  }
+  .map-legend button:active{background:#E7F0FD}
+  .map-legend .lg{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:16px;height:16px;border-radius:50%;flex:0 0 auto;
+    font-size:9.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1E3A8A,#2563EB);
+  }
+  .map-legend .lg.st{background:#64748B}
+  .map-legend .lg.biei{background:#E11D48}
+  .map-legend .lg.shika{background:#0F766E}
+  .map-legend .lg.air{background:#D97706}
+  .map-note{margin:7px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-0.01em}
+
+  /* Leaflet 마커 */
+  .pin-h{
+    display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 100%);color:#fff;
+    font-size:13px;font-weight:800;line-height:1;border:2px solid #fff;
+    box-shadow:0 2px 6px rgba(15,23,42,.45);letter-spacing:0;
+  }
+  .pin-s{
+    display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;
+    border:2px solid #64748B;box-shadow:0 1px 4px rgba(15,23,42,.35);line-height:1;
+    font-size:10px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  }
+  .pin-s.st{border-color:#64748B}
+  .pin-s.biei{border-color:#E11D48}
+  .pin-s.shika{border-color:#0F766E}
+  .pin-s.air{border-color:#D97706}
+  .leaflet-popup-content{font-family:inherit;font-size:11.5px;line-height:1.5;letter-spacing:-0.02em;margin:8px 11px}
+  .leaflet-popup-content b{font-weight:800;color:#1E293B}
+  .leaflet-popup-content .pop-sub{display:block;color:#64748B;font-size:10.5px;margin-top:2px}
+
+  /* 공항 교통 비교 */
+  .air-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 12px 12px;margin-bottom:14px;
+    box-shadow:0 1px 2px rgba(30,41,59,.04),0 8px 20px -14px rgba(30,41,59,.25);
+  }
+  .air-card h3{margin:0 0 9px;font-size:13px;font-weight:800;color:#334155;letter-spacing:-0.01em}
+  .air-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #EDF3FC}
+  .air-row:first-of-type{border-top:0;padding-top:2px}
+  .air-row .air-ico{flex:0 0 auto;font-size:15px;line-height:1}
+  .air-row .air-txt{flex:1;min-width:0}
+  .air-row .air-txt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-0.02em}
+  .air-row .air-txt span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px;line-height:1.4}
+  .air-row .air-total{flex:0 0 auto;font-size:12px;font-weight:800;color:#1E40AF;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .air-row.sub .air-total{font-weight:700;color:#64748B}
+  .air-note{margin:9px 0 0;padding:8px 10px;border-radius:9px;background:#F2FAF8;border:1px solid #DCEFE9;font-size:11px;line-height:1.55;color:#134E48;letter-spacing:-0.01em}
+  .air-note b{font-weight:800;color:#0F766E}
+
   /* ── 숙소 후보 ─────────────────────────── */
   .cmp{
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);
@@ -245,9 +335,11 @@
 
   .cand{
     background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    margin-bottom:14px;
+    margin-bottom:14px;scroll-margin-top:74px;
     box-shadow:0 1px 2px rgba(30,41,59,.04),0 12px 26px -20px rgba(30,41,59,.4);
+    transition:box-shadow .25s ease;
   }
+  .cand.flash{box-shadow:0 0 0 3px rgba(37,99,235,.45),0 12px 26px -20px rgba(30,41,59,.4)}
   .cand-media{position:relative;aspect-ratio:16/10;background:#E4EEFC;overflow:hidden}
   .cand-media img{display:block;width:100%;height:100%;object-fit:cover}
   .cand-media.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px}
@@ -411,6 +503,48 @@
       <div class="sec-head"><h2>숙소 후보</h2><span class="cnt">4곳</span></div>
       <p class="sec-note">2/19–22 · 3박 기준으로 비교했어요. 금액은 2026-12-02 확인 기준 세금·봉사료 포함 총액이고, 삿포로시 입욕세는 현장 결제예요. 뉴 오타니는 지금 잡아 둔 5+2인실(7명) 기준이라 8명으로 바꾸면 소액 증액돼요. 카드마다 공항·오타루·비에이 동선과 밤거리, 욕실 사정까지 적어 두었어요.</p>
 
+      <!-- 위치 지도 -->
+      <div class="map-card">
+        <h3>📍 숙소 4곳 위치 한눈에 <span class="mh">번호를 누르면 아래 카드로 이동해요</span></h3>
+        <div class="map-wrap">
+          <div id="stayMap" role="img" aria-label="삿포로 숙소 4곳과 역·비에이 집결지·시카노유 셔틀·공항버스 정류장 지도"></div>
+          <button type="button" class="map-shield" id="mapShield"><span>지도를 움직이려면 한 번 탭하세요</span></button>
+          <button type="button" class="map-lock" id="mapLock" hidden>지도 잠금</button>
+        </div>
+        <ul class="map-legend">
+          <li><button type="button" data-cand="cand-1"><i class="lg">1</i>뉴오타니</button></li>
+          <li><button type="button" data-cand="cand-2"><i class="lg">2</i>코코</button></li>
+          <li><button type="button" data-cand="cand-3"><i class="lg">3</i>그랑벨</button></li>
+          <li><button type="button" data-cand="cand-4"><i class="lg">4</i>산그란</button></li>
+          <li><span class="lg-item"><i class="lg st"></i>역 3곳</span></li>
+          <li><span class="lg-item"><i class="lg biei"></i>비에이 집결</span></li>
+          <li><span class="lg-item"><i class="lg shika"></i>시카노유 셔틀</span></li>
+          <li><span class="lg-item"><i class="lg air"></i>공항버스</span></li>
+        </ul>
+        <p class="map-note">OpenStreetMap 지도이고, 핀 좌표는 구글맵에서 확인했어요. 작은 핀을 누르면 이름이 뜨고, 1~4번 핀은 숙소 카드로 이동해요.</p>
+      </div>
+
+      <!-- 공항 교통 비교 -->
+      <div class="air-card">
+        <h3>✈️ 공항에서 시내로 — JR vs 리무진</h3>
+        <div class="air-row">
+          <span class="air-ico">🚄</span>
+          <div class="air-txt"><b>JR 쾌속 에어포트</b><span>¥1,230 · 약 37분 · 삿포로역</span></div>
+          <span class="air-total">8명 ¥9,840</span>
+        </div>
+        <div class="air-row">
+          <span class="air-ico">🚌</span>
+          <div class="air-txt"><b>공항 리무진 버스</b><span>¥1,500 · 약 65~75분 · 오도리공원·스스키노 하차</span></div>
+          <span class="air-total">8명 ¥12,000</span>
+        </div>
+        <div class="air-row sub">
+          <span class="air-ico">🚇</span>
+          <div class="air-txt"><b>JR + 지하철(오도리·스스키노)</b><span>¥1,440 · 약 45~50분 · 삿포로역에서 1회 환승</span></div>
+          <span class="air-total">8명 ¥11,520</span>
+        </div>
+        <p class="air-note"><b>그랑벨·뉴오타니</b>는 삿포로역이 가까워 JR이 유리해요(리무진보다 270엔 싸고 30분 빨라요). <b>코코·산그란</b>은 오도리공원 정류장에 환승 없이 내리면 돼요(산그란 도보 4분·코코 도보 10분).</p>
+      </div>
+
       <div class="cmp">
         <h3>3박 총액 한눈에</h3>
         <table>
@@ -428,7 +562,7 @@
       </div>
 
       <!-- 1. 뉴 오타니 -->
-      <article class="cand">
+      <article class="cand" id="cand-1">
         <div class="cand-media duo">
           <figure>
             <img src="images/hotel-new-otani.jpg" alt="뉴 오타니 인 삿포로 커넥팅 트윈 객실 (공식 사진)" width="768" height="511">
@@ -455,7 +589,8 @@
             <ul>
               <li><b>가성비 1위</b> — 3박 총액이 가장 저렴하고, 5인실 한 방에 다 같이 모이기 좋아요</li>
               <li><b>삿포로역 도보 7~8분</b> — 공항 JR·오타루 기차·2/22 시카노유 셔틀 타기 편해요</li>
-              <li><b>비에이 투어 집결지(오도리역 31번 출구) 도보 3분</b> — 2/20 아침 이동이 가벼워요</li>
+              <li><b>비에이 투어 집결지(오도리역 31번 출구) 도보 5분</b> — 2/20 아침 이동이 가벼운 편이에요</li>
+              <li><b>공항→삿포로역 JR 쾌속 ¥1,230·약 37분</b> — 리무진(¥1,500)보다 270엔 싸고 30분 빨라요</li>
               <li>지하보도로 오도리·스스키노까지 눈 안 맞고 이동, 주변 오피스 상권이라 점심집·편의점은 무난해요</li>
             </ul>
           </div>
@@ -476,7 +611,7 @@
       </article>
 
       <!-- 2. 코코 -->
-      <article class="cand">
+      <article class="cand" id="cand-2">
         <div class="cand-media">
           <img src="images/hotel-koko.jpg" alt="코코 호텔 삿포로 오도리 외관" width="900" height="600">
           <span class="cand-rank">2 · 넓은 방</span>
@@ -496,7 +631,8 @@
             <ul>
               <li><b>위치·놀거리 최고</b> — 다누키코지 220m, 오도리공원·메가돈키호테 도보 7분, 스스키노 도보 5~10분. 밤에 쇼핑·맛집·이자카야·편의점 나가기 좋아요</li>
               <li><b>34㎡ 4인실 × 2</b> — 이층침대 없이 싱글침대 4개씩, 방이 넓어 8명이 모이기 좋아요</li>
-              <li><b>비에이 투어 집결지(오도리역 31번 출구) 도보 5분</b> — 2/20 아침 부담이 적어요</li>
+              <li><b>비에이 투어 집결지(오도리역 31번 출구) 도보 12분</b> — 2/20 아침은 택시 5분이 편해요</li>
+              <li><b>공항 리무진 ¥1,500</b>으로 환승 없이 오도리공원 정류장 하차(도보 10분) — JR+지하철(¥1,440)과 60엔 차이</li>
               <li>2020년 개관 · 트립 평점 9.1로 청결·위치 평가가 좋아요</li>
             </ul>
           </div>
@@ -518,7 +654,7 @@
       </article>
 
       <!-- 3. 그랑벨 -->
-      <article class="cand">
+      <article class="cand" id="cand-3">
         <div class="cand-media duo">
           <figure>
             <img src="images/hotel-granbell.jpg" alt="삿포로 호텔 바이 그랑벨 겨울 외관" width="900" height="600">
@@ -546,7 +682,8 @@
               <li><b>2025년 신축</b> 26층 605실 — 전 객실 24㎡ 이상으로 깨끗하고 쾌적해요</li>
               <li><b>25층 천연온천 대욕장 무료</b> — 탕·자쿠지·사우나 2종이 넓어 다 같이 씻어도 <b>방 욕실 대기 없음</b></li>
               <li><b>26층 라운지·바</b> — 온천 라운지 13~23시, 바·다이닝 16~23시라 밤에 호텔 안에서 한잔할 수 있어요</li>
-              <li><b>삿포로역 북쪽 출구 도보 약 7분</b> — 공항 JR·오타루 기차·2/22 시카노유 셔틀 타기 가장 편해요</li>
+              <li><b>삿포로역 북쪽 출구 도보 약 7분</b> — 공항 JR 쾌속 ¥1,230·약 37분, 리무진보다 270엔 싸고 30분 빨라요</li>
+              <li><b>2/22 시카노유 셔틀</b>이 삿포로역 북쪽 출구에서 출발해 호텔에서 가장 가까워요</li>
               <li>역 북쪽이라 밤은 조용하고 편의점은 도보권이에요</li>
             </ul>
           </div>
@@ -554,7 +691,7 @@
             <span class="plabel">단점</span>
             <ul>
               <li><b>3인실 × 3개 방</b> — 8명이 흩어져 한 방에 다 모이긴 어려워요</li>
-              <li><b>오도리·스스키노·다누키코지 도보 15~20분</b> — 비에이 집결지도 멀어 2/20 아침은 택시·지하철이 필요해요</li>
+              <li><b>오도리·스스키노·다누키코지 도보 15~20분</b> — 비에이 집결지도 도보 19분이라 2/20 아침은 택시·지하철이 필요해요</li>
               <li><b>객실 욕실은 좁은 유닛배스</b>(욕실 후기 부정 63%) — 씻을 땐 25층 대욕장 이용이 사실상 필수예요</li>
               <li>605실 대형이라 대욕장·엘리베이터가 붐빌 수 있고, 대욕장 타월은 객실에서 가져가야 해요</li>
             </ul>
@@ -569,7 +706,7 @@
       </article>
 
       <!-- 4. 산그란 -->
-      <article class="cand">
+      <article class="cand" id="cand-4">
         <div class="cand-media">
           <img src="images/hotel-sangran.jpg" alt="산그란 호텔 게스트룸 (이층침대 + 트윈)" width="900" height="600">
           <span class="cand-rank">4 · 대욕장</span>
@@ -590,7 +727,8 @@
               <li><b>오도리 공원 정면(120m)·오도리역 도보 2분</b> — 지하도 12번 출구 바로 앞이라 눈길 이동이 편해요</li>
               <li><b>4층 무료 대욕장·사우나</b> — 8명이 씻어도 방 욕실 대기가 없어요</li>
               <li><b>5층 피트니스·수영장 무료</b>(15세 이상·수영모 필요) + <b>로비 무료 아이스크림</b>(16시~)</li>
-              <li><b>비에이 집결지 도보 5분</b>, 스스키노·다누키코지·맛집·이자카야 도보 5~10분 — 밤에 나가 놀기 좋아요</li>
+              <li><b>비에이 집결지 도보 6분</b>, 스스키노·다누키코지·맛집·이자카야 도보 5~10분 — 밤에 나가 놀기 좋아요</li>
+              <li><b>공항 리무진 ¥1,500</b>으로 오도리공원 정류장 하차 후 도보 4분 — JR+지하철(¥1,440)과 60엔 차이로 환승 없어요</li>
             </ul>
           </div>
           <div class="pc minus">
@@ -1003,6 +1141,103 @@
   </main>
 </div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  /* ── 숙소 지도 ── */
+  var mapEl = document.getElementById('stayMap');
+  if(!mapEl) return;
+  if(!window.L){
+    mapEl.innerHTML = '<p style="margin:0;padding:18px 14px;font-size:12px;line-height:1.6;color:#64748B">지도를 불러오지 못했어요. 인터넷 연결을 확인하거나, 아래 카드의 <b>📍 지도</b> 버튼을 눌러 주세요.</p>';
+    return;
+  }
+
+  var map = L.map(mapEl, {
+    zoomControl: true, dragging: false, touchZoom: false, scrollWheelZoom: false,
+    doubleClickZoom: false, boxZoom: false, keyboard: false, zoomSnap: 0.25
+  });
+  map.setView([43.0632, 141.3532], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap'
+  }).addTo(map);
+
+  var HOTELS = [
+    {n:1, id:'cand-1', name:'1 뉴 오타니 인 삿포로', ll:[43.06456,141.35455], sub:'3박 ₩1,182,511 · 삿포로역 도보 7~8분'},
+    {n:2, id:'cand-2', name:'2 코코 호텔 삿포로 오도리', ll:[43.05814,141.34839], sub:'3박 ₩1,700,000 · 다누키코지 220m'},
+    {n:3, id:'cand-3', name:'3 삿포로 호텔 바이 그랑벨', ll:[43.06984,141.35753], sub:'3박 ₩1,760,000 · 삿포로역 북쪽 도보 7분'},
+    {n:4, id:'cand-4', name:'4 삿포로 산그란 호텔', ll:[43.06136,141.35122], sub:'3박 ₩1,800,000 · 오도리공원 도보 1분'}
+  ];
+  var OTHERS = [
+    {kind:'st',    size:20, name:'삿포로역',            sub:'JR·지하철 · 공항 쾌속 37분', ll:[43.06866,141.35076]},
+    {kind:'st',    size:20, name:'오도리역',            sub:'지하철 3개 노선',            ll:[43.06035,141.35372]},
+    {kind:'st',    size:20, name:'스스키노역',          sub:'지하철 · 번화가',            ll:[43.05545,141.35331]},
+    {kind:'biei',  size:20, name:'비에이 투어 집결지',  sub:'오도리역 31번 출구 앞 공원 · 2/20 08:10', ll:[43.06166,141.35528]},
+    {kind:'shika', size:20, name:'시카노유 셔틀 탑승',  sub:'삿포로역 북쪽 출구 · 2/22 15:00', ll:[43.06974,141.35071]},
+    {kind:'air',   size:16, name:'오도리공원 정류장',   sub:'공항 리무진 ¥1,500 · 산그란 도보 4분', ll:[43.06073,141.35356]},
+    {kind:'air',   size:16, name:'스스키노 정류장',     sub:'공항 리무진 ¥1,500 · 코코 도보 11분', ll:[43.05589,141.35388]}
+  ];
+  var EMO = {st:'🚉', biei:'🚩', shika:'🚐', air:'✈️'};
+
+  function goCard(id){
+    var t = document.getElementById(id);
+    if(!t) return;
+    t.scrollIntoView({behavior:'smooth', block:'start'});
+    t.classList.add('flash');
+    setTimeout(function(){ t.classList.remove('flash'); }, 1500);
+  }
+
+  var pts = [];
+  HOTELS.forEach(function(h){
+    var m = L.marker(h.ll, {
+      icon: L.divIcon({ className:'', html:'<span class="pin-h">'+h.n+'</span>', iconSize:[26,26], iconAnchor:[13,13] }),
+      title: h.name, alt: h.name, riseOnHover: true
+    }).addTo(map);
+    m.on('click', function(){ goCard(h.id); });
+    m.bindTooltip(h.name, {direction:'top', offset:[0,-13]});
+    pts.push(h.ll);
+  });
+  OTHERS.forEach(function(o){
+    var m = L.marker(o.ll, {
+      icon: L.divIcon({ className:'', html:'<span class="pin-s '+o.kind+'">'+EMO[o.kind]+'</span>', iconSize:[o.size,o.size], iconAnchor:[o.size/2,o.size/2], popupAnchor:[0,-o.size/2-2] }),
+      title: o.name, alt: o.name, riseOnHover: true
+    }).addTo(map);
+    m.bindPopup('<b>'+o.name+'</b><span class="pop-sub">'+o.sub+'</span>', {closeButton:false});
+    pts.push(o.ll);
+  });
+
+  var fitted = false;
+  function fit(){
+    map.invalidateSize();
+    if(!mapEl.offsetWidth) return; /* 다른 탭이 열려 지도가 숨겨진 상태 */
+    map.fitBounds(L.latLngBounds(pts), {padding:[20,20], maxZoom:16});
+    fitted = true;
+  }
+  setTimeout(fit, 120);
+  window.addEventListener('resize', function(){ map.invalidateSize(); });
+
+  var shield = document.getElementById('mapShield');
+  var lock = document.getElementById('mapLock');
+  function setInteractive(on){
+    ['dragging','touchZoom','scrollWheelZoom','doubleClickZoom'].forEach(function(k){
+      map[k][on ? 'enable' : 'disable']();
+    });
+    shield.hidden = on;
+    lock.hidden = !on;
+  }
+  shield.addEventListener('click', function(){ setInteractive(true); });
+  lock.addEventListener('click', function(){ setInteractive(false); });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.map-legend [data-cand]'), function(b){
+    b.addEventListener('click', function(){ goCard(b.dataset.cand); });
+  });
+  var tabCand = document.getElementById('tab-candidates');
+  if(tabCand){
+    tabCand.addEventListener('click', function(){
+      setTimeout(function(){ if(fitted){ map.invalidateSize(); } else { fit(); } }, 90);
+    });
+  }
+})();
+</script>
 <script>
 (function(){
   /* ── 탭 전환 ── */
