@@ -546,6 +546,35 @@
   .witem .wm{margin:4px 0 0;font-size:12.5px;color:#5A6B84;line-height:1.55;overflow-wrap:anywhere}
   .witem .wm a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600}
   .wish-empty{margin:0;padding:16px 10px;text-align:center;font-size:12.5px;color:#8A9BB2;line-height:1.6}
+  /* 항목별 수정·삭제 */
+  .wacts{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:9px -1px -1px}
+  .wact{
+    font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.02em;color:#5A6B84;
+    background:#fff;border:1px solid #DCE7F5;border-radius:999px;padding:5px 12px;cursor:pointer;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .wact:active{background:#EEF4FD}
+  .wact.del{color:#B45252;border-color:#EFD9D9}
+  .wact.del:active{background:#FDF0F0}
+  .wact.save{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:800}
+  .wact.save:active{background:#1D4ED8}
+  .wact.save[disabled]{background:#9CBEFF;border-color:#9CBEFF;cursor:default}
+  .wact.primary{color:#fff;background:#DC2626;border-color:#DC2626;font-weight:800}
+  .wact.primary:active{background:#B91C1C}
+  .wact.primary[disabled]{background:#F0A9A9;border-color:#F0A9A9;cursor:default}
+  .witem.editing{background:#fff;border-color:#9CBEFF;box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+  .witem.confirm{background:#FFFAFA;border-color:#F0C9C9}
+  .wconfirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed #EFD5D5}
+  .wconfirm p{margin:0;flex:1 1 130px;font-size:12px;color:#8A4B4B;line-height:1.45}
+  .wconfirm .btns{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
+  .wconfirm .wact{padding:7px 13px;font-size:12px}
+  .wedit{display:flex;flex-direction:column;gap:7px;margin-top:11px;padding-top:11px;border-top:1px dashed #DAE7F8}
+  .wedit .wcats{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wedit .wcats::-webkit-scrollbar{display:none}
+  .wedit .wcat{font-size:12px;padding:7px 11px}
+  .wedit input[type=text]{font-size:13px;padding:10px 11px;border-radius:11px;background:#fff}
+  .wedit .efoot{display:flex;gap:7px;margin-top:3px}
+  .wedit .efoot .wact{flex:1 1 0;padding:11px 8px;font-size:12.5px;border-radius:11px}
 
   /* ── FOOTER ─────────────────────────────── */
   .foot{
@@ -1319,7 +1348,7 @@
           <h3>📝 우리 가족 위시리스트</h3>
           <span class="wish-live">실시간 공유</span>
         </div>
-        <p class="wish-sub">가고 싶은 식당, 사고 싶은 것, 가볼 곳을 자유롭게 적어 주세요. 적으면 가족 모두 화면에 바로 떠요.</p>
+        <p class="wish-sub">가고 싶은 식당, 사고 싶은 것, 가볼 곳을 자유롭게 적어 주세요. 적으면 가족 모두 화면에 바로 떠요. 잘못 적었으면 항목의 <b>수정</b>·<b>삭제</b>를 눌러 바로 고칠 수 있어요.</p>
 
         <div class="wish-cats" role="group" aria-label="카테고리 선택">
           <button type="button" class="wcat on" data-cat="식당" aria-pressed="true">🍽️ 식당</button>
@@ -1686,13 +1715,244 @@
     return frag;
   }
 
+  /* ── 항목 상태(수정 중 · 삭제 확인 중) ── */
+  var itemsCache = [];
+  var editingKey = null;
+  var confirmKey = null;
+
+  function keyOf(it){
+    return it.id || ('L' + (it.row || 0) + '|' + (it.created_at || '') + '|' + (it.title || ''));
+  }
+
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    if(cls) n.className = cls;
+    if(text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function inputField(label, value, max){
+    var i = el('input');
+    i.type = 'text';
+    i.maxLength = max;
+    i.value = value || '';
+    i.placeholder = label;
+    i.setAttribute('aria-label', label);
+    return i;
+  }
+
+  /* 추가·수정·삭제 요청 (no-cors: 응답은 목록 재조회로 확인) */
+  function postJSON(obj){
+    return fetch(WL_API, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(obj)
+    }).catch(function(){});
+  }
+
+  /* 반영될 때까지 목록을 몇 번 다시 받아 본다. 성공하면 그 목록, 실패하면 null */
+  function poll(check, attempt, max){
+    attempt = attempt || 1;
+    max = max || 3;
+    return new Promise(function(resolve){
+      setTimeout(resolve, attempt === 1 ? 800 : 1500);
+    }).then(function(){
+      return jsonp({action:'list'});
+    }).then(function(d){
+      if(!d || !d.ok) throw new Error((d && d.error) || 'server');
+      var items = d.items || [];
+      if(check(items)) return items;
+      if(attempt < max) return poll(check, attempt + 1, max);
+      return null;
+    }).catch(function(){
+      if(attempt < max) return poll(check, attempt + 1, max);
+      return null;
+    });
+  }
+
+  /* ── 수정 폼 ── */
+  function buildEditForm(it, key){
+    var form = el('div', 'wedit');
+    var catsRow = el('div', 'wcats');
+    var sel = CAT[it.category] ? it.category : '기타';
+
+    Object.keys(CAT).forEach(function(name){
+      var b = el('button', 'wcat' + (name === sel ? ' on' : ''), CAT[name].emoji + ' ' + CAT[name].label);
+      b.type = 'button';
+      b.dataset.cat = name;
+      b.addEventListener('click', function(){
+        sel = name;
+        Array.prototype.slice.call(catsRow.children).forEach(function(x){
+          x.classList.toggle('on', x.dataset.cat === name);
+        });
+      });
+      catsRow.appendChild(b);
+    });
+    form.appendChild(catsRow);
+
+    var authorIn = inputField('이름 (예: 선영)', it.author, 16);
+    var titleIn = inputField('어디 / 무엇', it.title, 80);
+    var memoIn = inputField('메모나 링크 (선택)', it.memo, 300);
+    form.appendChild(authorIn);
+    form.appendChild(titleIn);
+    form.appendChild(memoIn);
+
+    var foot = el('div', 'efoot');
+    var save = el('button', 'wact save', '저장');
+    var cancel = el('button', 'wact', '취소');
+    save.type = 'button';
+    cancel.type = 'button';
+
+    cancel.addEventListener('click', function(){
+      editingKey = null;
+      setMsg('');
+      render(itemsCache);
+    });
+
+    save.addEventListener('click', function(){
+      if(save.disabled) return;
+      var author = authorIn.value.replace(/\s+/g, ' ').trim();
+      var title = titleIn.value.replace(/\s+/g, ' ').trim();
+      var memo = memoIn.value.replace(/\s+/g, ' ').trim();
+      if(!author){ setMsg('이름을 적어 주세요.', 'err'); authorIn.focus(); return; }
+      if(!title){ setMsg('어디 / 무엇을 적어 주세요.', 'err'); titleIn.focus(); return; }
+
+      var same = author === (it.author || '') && title === it.title && memo === (it.memo || '') && sel === (CAT[it.category] ? it.category : '기타');
+      if(same){ editingKey = null; setMsg('바뀐 내용이 없어요.'); render(itemsCache); return; }
+
+      save.disabled = true;
+      save.textContent = '저장 중…';
+      setMsg('');
+
+      postJSON({
+        action: 'update',
+        id: it.id || '',
+        row: it.row || 0,
+        prevTitle: it.title,
+        prevAuthor: it.author || '',
+        category: sel, author: author, title: title, memo: memo
+      }).then(function(){
+        return poll(function(items){
+          return items.some(function(x){
+            if(x.category !== sel || x.title !== title || x.author !== author || x.memo !== memo) return false;
+            return it.id ? x.id === it.id : true;
+          });
+        }, 1, 3);
+      }).then(function(items){
+        if(items){
+          editingKey = null;
+          render(items);
+          lastLoadedAt = Date.now();
+          setMsg('수정했어요! 가족 모두의 화면에도 곧 보여요.', 'ok');
+        } else {
+          save.disabled = false;
+          save.textContent = '저장';
+          setMsg('수정을 확인하지 못했어요. 잠시 뒤 새로고침해서 확인해 주세요.', 'err');
+        }
+      });
+    });
+
+    foot.appendChild(save);
+    foot.appendChild(cancel);
+    form.appendChild(foot);
+    form._titleIn = titleIn;
+    return form;
+  }
+
+  /* ── 삭제 확인 ── */
+  function buildConfirm(it, key){
+    var box = el('div', 'wconfirm');
+    box.appendChild(el('p', '', '이 항목을 지울까요? 가족 모두의 목록에서 사라져요.'));
+    var btns = el('div', 'btns');
+    var yes = el('button', 'wact primary', '지우기');
+    var no = el('button', 'wact', '취소');
+    yes.type = 'button';
+    no.type = 'button';
+
+    no.addEventListener('click', function(){
+      confirmKey = null;
+      render(itemsCache);
+    });
+
+    yes.addEventListener('click', function(){
+      if(yes.disabled) return;
+      yes.disabled = true;
+      yes.textContent = '지우는 중…';
+      setMsg('');
+
+      postJSON({
+        action: 'delete',
+        id: it.id || '',
+        row: it.row || 0,
+        prevTitle: it.title,
+        prevAuthor: it.author || '',
+        title: it.title,
+        author: it.author || ''
+      }).then(function(){
+        return poll(function(items){
+          return !items.some(function(x){
+            if(it.id) return x.id === it.id;
+            return x.title === it.title && x.author === it.author && x.created_at === it.created_at;
+          });
+        }, 1, 3);
+      }).then(function(items){
+        confirmKey = null;
+        if(items){
+          render(items);
+          lastLoadedAt = Date.now();
+          setMsg('삭제했어요. 가족 모두의 목록에서 사라졌어요.', 'ok');
+        } else {
+          render(itemsCache);
+          setMsg('삭제를 확인하지 못했어요. 잠시 뒤 새로고침해서 확인해 주세요.', 'err');
+        }
+      });
+    });
+
+    btns.appendChild(yes);
+    btns.appendChild(no);
+    box.appendChild(btns);
+    return box;
+  }
+
+  /* ── 카드 하단 버튼 ── */
+  function buildActions(it, key){
+    var row = el('div', 'wacts');
+    var edit = el('button', 'wact', '수정');
+    var del = el('button', 'wact del', '삭제');
+    edit.type = 'button';
+    del.type = 'button';
+    edit.setAttribute('aria-label', '「' + it.title + '」 수정');
+    del.setAttribute('aria-label', '「' + it.title + '」 삭제');
+
+    edit.addEventListener('click', function(){
+      editingKey = key;
+      confirmKey = null;
+      setMsg('');
+      render(itemsCache);
+    });
+    del.addEventListener('click', function(){
+      confirmKey = key;
+      editingKey = null;
+      setMsg('');
+      render(itemsCache);
+    });
+
+    row.appendChild(edit);
+    row.appendChild(del);
+    return row;
+  }
+
   function render(items){
     items = items || [];
+    itemsCache = items;
     countEl.textContent = items.length;
     listEl.innerHTML = '';
     rendered = true;
 
     if(!items.length){
+      editingKey = null;
+      confirmKey = null;
       var p = document.createElement('p');
       p.className = 'wish-empty';
       p.textContent = '아직 등록된 게 없어요. 첫 번째 가족 위시를 적어 주세요!';
@@ -1701,9 +1961,10 @@
     }
 
     items.forEach(function(it){
+      var key = keyOf(it);
       var meta = CAT[it.category] || CAT['기타'];
       var card = document.createElement('div');
-      card.className = 'witem';
+      card.className = 'witem' + (key === editingKey ? ' editing' : (key === confirmKey ? ' confirm' : ''));
 
       var top = document.createElement('div');
       top.className = 'wtop';
@@ -1729,12 +1990,18 @@
         memo.appendChild(memoNode(it.memo));
         card.appendChild(memo);
       }
+
+      if(key === editingKey) card.appendChild(buildEditForm(it, key));
+      else if(key === confirmKey) card.appendChild(buildConfirm(it, key));
+      else card.appendChild(buildActions(it, key));
+
       listEl.appendChild(card);
     });
   }
 
   function load(silent){
     if(loading) return Promise.resolve();
+    if(silent && (editingKey || confirmKey)) return Promise.resolve();  // 수정·삭제 확인 중엔 자동 갱신을 잠시 멈춘다
     loading = true;
     if(!silent && !rendered){
       listEl.innerHTML = '<p class="wish-empty">목록을 불러오는 중…</p>';
