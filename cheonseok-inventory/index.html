@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#241F19">
-<title>천석가마 재고관리 (기본틀 v2)</title>
-<meta name="description" content="천석가마 자연돌 회접시 네이버 17종 + 쿠팡 10종, 총 27종 재고관리 기본틀. 채널 배지·채널 필터, 재고 수량·안전재고·메모 입력, CSV 내보내기를 지원합니다.">
+<title>천석가마 재고관리 (v3 시범 · 사무실·포천창고 2곳)</title>
+<meta name="description" content="천석가마 자연돌 회접시 네이버 17종 + 쿠팡 10종, 총 27종 재고관리. 상단 2종(P01·P02)은 사무실·포천창고 2곳 분리 시범, 나머지는 기존 단일 재고. 출고 -1·창고 보충·챙길 목록 복사, CSV 내보내기를 지원합니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -254,6 +254,59 @@
   .memo::placeholder{color:#B3A794}
   .memo:focus{border-color:#C9A87A;background:#FFF6E8}
 
+  /* ── 사무실·포천창고 2곳 분리(시범) ─────── */
+  .item-split{border-color:#DFC9A6;background:linear-gradient(180deg,#FFFCF4 0%,#FFFDF8 100%)}
+  .item-split.is-low{border-color:#E6BE7E}
+  .split-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px 0 1px}
+  .trial-badge{
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;color:#8A5F33;
+    background:#F7EBD8;border:1px solid #E9D5B6;border-radius:999px;padding:2px 8px;
+    display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+  }
+  .trial-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#C08A4A;flex:0 0 5px}
+  .total-q{font-size:11.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+  .total-q b{font-size:13.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .split{display:grid;grid-template-columns:1fr;gap:8px;padding-top:9px;border-top:1px dashed var(--line2)}
+  @media(min-width:520px){.split{grid-template-columns:1fr 1fr;gap:9px}}
+  .side{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;min-width:0}
+  .side-office{background:#FCF4E6;border-color:#EAD8B9}
+  .side-wh{background:#F2F0EA;border-color:#E0DCD1}
+  .side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+  .side-name{font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;min-width:0;white-space:nowrap}
+  .side-name .role{font-size:9.5px;font-weight:800;color:var(--sub);background:#FFFDF8;border:1px solid var(--line);border-radius:5px;padding:1px 5px;letter-spacing:-.01em}
+  .side-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+  .side .stepper{background:#FFFDF8}
+  .btn-discharge{
+    appearance:none;cursor:pointer;height:32px;padding:0 11px;border-radius:9px;width:100%;
+    border:1px solid #E3C69C;background:#FFF9EE;color:#8A5F33;font-size:12px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  }
+  .btn-discharge:hover{background:#FDF0DA}
+  .btn-discharge:active{transform:translateY(1px)}
+  .btn-move{
+    appearance:none;cursor:pointer;width:100%;height:32px;border-radius:9px;border:1px solid transparent;
+    background:linear-gradient(160deg,#C79A63,#9C6C3B);color:#FFF8EC;font-size:12px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  }
+  .btn-move:active{transform:translateY(1px)}
+  .btn-move:disabled{cursor:default;background:#EEE8DD;color:#A2977F;border-color:#E4DBCB;transform:none}
+  .minline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--sub)}
+  .minline label{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .minline input{
+    width:46px;height:28px;border:1px solid var(--line);border-radius:8px;background:#FFFDF8;
+    text-align:center;font-size:12.5px;font-weight:700;outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+  }
+  .minline input::-webkit-outer-spin-button,.minline input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .minline input:focus{border-color:#C9A87A;background:#FFF6E8}
+  .need-badge{
+    color:#8F5C0B;background:#FCEBCE;border:1px solid #F2D6A6;border-radius:999px;padding:2px 8px;
+    font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  }
+  .wh-hint{font-size:10.5px;font-weight:700;line-height:1.4;color:var(--bad)}
+  .chip-pickup{border-color:#E4C7A0;background:#FBF0DF;color:#8A5F33}
+  .chip-pickup[aria-pressed="true"]{background:linear-gradient(160deg,#C79A63,#9C6C3B);border-color:transparent;color:#FFF8EC}
+  .chip-pickup[aria-pressed="true"] .n{color:#F3E3C8}
+
   /* empty */
   .empty{
     background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
@@ -328,10 +381,10 @@
         <div class="seal" aria-hidden="true">石</div>
         <div class="brand-text">
           <div class="shop">천석가마 · 네이버 · 쿠팡</div>
-          <h1>재고관리 <span class="sub-badge">기본틀 v2</span></h1>
+          <h1>재고관리 <span class="sub-badge">v3 시범</span></h1>
         </div>
       </div>
-      <p class="hero-desc">천석가마 자연돌 회접시 네이버 17종 + 쿠팡 10종, 총 27종의 재고를 한 화면에서 확인하고 수정하세요. 바꾼 내용은 이 브라우저에 자동 저장됩니다.</p>
+      <p class="hero-desc">맨 위 <b>P01·P02 두 상품만</b> ‘사무실 + 포천창고’ 2곳으로 나눠 관리하는 시범 버전이에요. 사무실에서 출고하고, 모자라면 창고에서 한 번에 보충하세요. 나머지 25종은 기존처럼 재고 한 칸으로 그대로 쓰시면 됩니다.</p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="https://smartstore.naver.com/cheonseock" target="_blank" rel="noopener">네이버 스마트스토어 ↗</a>
         <a class="btn btn-ghost-dark" href="https://shop.coupang.com/A01146071" target="_blank" rel="noopener">쿠팡 스토어 ↗</a>
@@ -386,6 +439,7 @@
       <div class="actions">
         <button class="btn btn-sm" type="button" id="addBtn">+ 상품/옵션 추가</button>
         <button class="btn btn-sm" type="button" id="csvBtn">CSV 내보내기</button>
+        <button class="btn btn-sm" type="button" id="pickupCopy">🚚 챙길 목록 복사</button>
         <button class="btn btn-sm btn-danger" type="button" id="resetBtn">초기화</button>
         <span class="spacer"></span>
         <span class="saved" id="savedAt"><span class="dot"></span>자동 저장 켜짐</span>
@@ -394,15 +448,15 @@
 
     <div class="list-head">
       <h2>상품 목록 <span class="cnt" id="listCnt">27</span></h2>
-      <span class="hint">채널 배지로 네이버·쿠팡 구분</span>
+      <span class="hint">시범: 상단 P01·P02만 사무실·창고 2곳 · 나머지는 기존 1칸</span>
     </div>
 
     <div class="grid" id="list"></div>
 
     <div class="foot">
-      <b>기본틀 안내</b> · 지금은 이 브라우저(localStorage)에만 저장됩니다. 다른 기기나 직원과 함께 쓰려면 <b>CSV 내보내기</b>로 백업하고, 다음 단계에서 구글 시트 연동을 붙이면 됩니다.<br>
-      재고 수량이 비어 있으면 <b>미확인</b>으로 표시되고, 0이면 <b>품절</b>, 안전재고 이하이면 <b>부족</b>으로 바뀝니다.<br>
-      <b>쿠팡 단독 10종</b>은 쿠팡 스토어에만 올라간 상품이고, <b>공통 5종</b>은 카드에 ‘쿠팡 …’ 참고 가격을 함께 적어 두었습니다. 예전 v1에 입력한 재고·안전재고·메모는 v2로 그대로 이어받습니다.
+      <b>시범 안내</b> · 맨 위 <b>P01·P02 2종만</b> 사무실(출고용)·포천창고(보관용) 두 칸으로 나눠 관리합니다. 카드에서 <b>출고 −1</b>로 사무실 재고를 빼고, 사무실이 최소 기준보다 적어지면 <b>창고 보충 N개</b> 표시가 뜹니다. 그때 <b>사무실로 +N 보충</b>을 누르면 창고에서 빠지면서 사무실로 한 번에 넘어가요. <b>🚚 창고에서 챙길 것</b>을 누르면 지금 챙겨올 것만 모아 보여주고, <b>챙길 목록 복사</b>로 카톡에 붙여넣을 수 있어요. 나머지 P03~P27은 예전처럼 한 칸(재고·안전재고)이고, 두 형태를 나란히 비교해 보세요.<br>
+      <b>저장 안내</b> · 지금은 이 브라우저(localStorage · v3)에만 저장됩니다. 기존 v2에 입력해 둔 재고·메모·상태는 그대로 이어받고, v2 기록은 지우지 않고 남겨 둡니다. 다른 기기나 직원과 함께 쓰려면 <b>CSV 내보내기</b>로 백업하고, 다음 단계에서 구글 시트 연동을 붙이면 됩니다.<br>
+      재고 수량이 비어 있으면 <b>미확인</b>, 0이면 <b>품절</b>, 안전재고(사무실 최소 기준) 이하이면 <b>부족</b>으로 바뀝니다.
       <div class="foot-actions">
         <button class="btn btn-sm" type="button" id="addBtn2">+ 상품/옵션 추가</button>
         <button class="btn btn-sm" type="button" id="csvBtn2">CSV 내보내기</button>
@@ -494,15 +548,21 @@
 <script>
 (function(){
   "use strict";
-  const KEY = "cheonseok-inventory-v2";
-  const OLD_KEY = "cheonseok-inventory-v1";
+  const KEY = "cheonseok-inventory-v3";
+  const OLD_KEY = "cheonseok-inventory-v2";
+  const V1_KEY = "cheonseok-inventory-v1";
+  const SPLIT_CODES = ["P01","P02"];
+  const SPLIT_DEFAULTS = {
+    P01:{office:2, officeMin:5, warehouse:18},
+    P02:{office:4, officeMin:3, warehouse:12}
+  };
   const STORE = "https://smartstore.naver.com/cheonseock";
   const COUPANG = "https://shop.coupang.com/A01146071";
   const CH_LABEL = {naver:"네이버", coupang:"쿠팡", both:"공통"};
 
   const SEED = [
-    {code:"P01", short:"원형 옥돌 회접시 (옵션선택)", full:"천석가마 원형 천연 옥돌 회접시 육회 세꼬시 신선 플레이팅 돌그릇 (옵션선택)", cat:"옥돌", ch:"both", price:42000, list:64000, store:"판매중", stock:null, safety:5, memo:"", cp:"쿠팡 볼록 42,000원", url:STORE+"/products/10005241623"},
-    {code:"P02", short:"참치 너울 사각도마 1호", full:"회접시 회 돌 접시 플레이팅 참치 너울사각도마 1호", cat:"너울·도마", ch:"naver", price:20000, list:25000, store:"판매중", stock:null, safety:5, memo:"", cp:"", url:STORE+"/products/11701626676"},
+    {code:"P01", short:"원형 옥돌 회접시 (옵션선택)", full:"천석가마 원형 천연 옥돌 회접시 육회 세꼬시 신선 플레이팅 돌그릇 (옵션선택)", cat:"옥돌", ch:"both", price:42000, list:64000, store:"판매중", stock:null, safety:5, memo:"", cp:"쿠팡 볼록 42,000원", url:STORE+"/products/10005241623", split:true, office:2, officeMin:5, warehouse:18},
+    {code:"P02", short:"참치 너울 사각도마 1호", full:"회접시 회 돌 접시 플레이팅 참치 너울사각도마 1호", cat:"너울·도마", ch:"naver", price:20000, list:25000, store:"판매중", stock:null, safety:5, memo:"", cp:"", url:STORE+"/products/11701626676", split:true, office:4, officeMin:3, warehouse:12},
     {code:"P03", short:"너울 세트 1호 · 40,000원", full:"회접시 회 돌 접시 플레이팅 참치 너울 [세트] 평면형 + 프레임 포함 1호", cat:"너울·세트", ch:"naver", price:40000, list:55000, store:"판매중", stock:null, safety:5, memo:"", cp:"", url:STORE+"/products/11695959737"},
     {code:"P04", short:"참치 너울 볼록봉", full:"회접시 회 플레이팅 참치 너울 볼록봉", cat:"봉", ch:"naver", price:7400, list:null, store:"판매중", stock:null, safety:5, memo:"", cp:"", url:STORE+"/products/11845888900"},
     {code:"P05", short:"너울 세트 1호 · 31,000원", full:"회접시 회 돌 접시 플레이팅 참치 너울 [세트] 평면형 + 프레임 포함 1호 (31,000원)", cat:"너울·세트", ch:"naver", price:31000, list:45000, store:"판매중", stock:null, safety:5, memo:"P03과 같은 구성, 가격 다른 옵션", cp:"", url:STORE+"/products/11701559961"},
@@ -532,12 +592,13 @@
 
   const FILTERS = [
     {id:"all", label:"전체", test:function(){return true;}},
+    {id:"pickup", label:"🚚 창고에서 챙길 것", unit:"건", test:function(it){ return needRestock(it); }},
     {id:"okdol", label:"옥돌", test:function(it){return it.cat.indexOf("옥돌")===0;}},
     {id:"yakdol", label:"약돌", test:function(it){return it.cat.indexOf("약돌")===0;}},
     {id:"neoul", label:"너울·세트", test:function(it){return it.cat.indexOf("너울")===0 || it.cat==="세트";}},
     {id:"bong", label:"봉", test:function(it){return it.cat.indexOf("봉")>=0;}},
     {id:"plate", label:"상판단품", test:function(it){return it.cat.indexOf("상판단품")>=0;}},
-    {id:"low", label:"부족/품절", test:function(it){return it.stock!==null && it.stock<=safe(it);}}
+    {id:"low", label:"부족/품절", test:function(it){ var s = statusOf(it); return s === "low" || s === "out"; }}
   ];
 
   const CHANNELS = [
@@ -559,6 +620,31 @@
 
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
   function safe(it){ var s = Number(it.safety); return isNaN(s) ? 0 : s; }
+  function num(v, d){
+    var n = Number(v);
+    if(v === null || v === undefined || v === "" || isNaN(n)) return (d === undefined ? 0 : d);
+    return n;
+  }
+  function isSplit(it){ return !!(it && it.split); }
+  function officeStock(it){
+    if(isSplit(it)) return Math.max(0, num(it.office, 0));
+    if(it.stock === null || it.stock === undefined || it.stock === "") return null;
+    return Math.max(0, Number(it.stock));
+  }
+  function minOf(it){ return isSplit(it) ? Math.max(0, num(it.officeMin, 0)) : safe(it); }
+  function whStock(it){ return isSplit(it) ? Math.max(0, num(it.warehouse, 0)) : 0; }
+  function totalStock(it){ var o = officeStock(it); if(o === null) return 0; return o + whStock(it); }
+  function deficitOf(it){
+    if(!isSplit(it)) return 0;
+    var d = minOf(it) - officeStock(it);
+    if(d <= 0) return 0;
+    return Math.min(d, whStock(it));
+  }
+  function needRestock(it){
+    if(!isSplit(it)) return false;
+    var o = officeStock(it);
+    return o !== null && o < minOf(it) && whStock(it) > 0;
+  }
 
   function normalize(it){
     if(it.stock === undefined) it.stock = null;
@@ -572,7 +658,43 @@
     if(!it.url) it.url = "";
     if(!it.memo) it.memo = "";
     if(!it.code) it.code = "P--";
+    if(it.split === undefined) it.split = SPLIT_CODES.indexOf(it.code) !== -1;
+    if(it.split){
+      var d = SPLIT_DEFAULTS[it.code] || {office:0, officeMin:3, warehouse:0};
+      it.office = (it.office === undefined || it.office === null || it.office === "") ? d.office : Math.max(0, num(it.office, 0));
+      it.officeMin = (it.officeMin === undefined || it.officeMin === null || it.officeMin === "") ? d.officeMin : Math.max(0, num(it.officeMin, 0));
+      it.warehouse = (it.warehouse === undefined || it.warehouse === null || it.warehouse === "") ? d.warehouse : Math.max(0, num(it.warehouse, 0));
+    }
     return it;
+  }
+
+  function mergeFrom(d){
+    var saved = {};
+    d.items.forEach(function(it){ if(it && it.code) saved[it.code] = it; });
+    var items = SEED.map(function(s){
+      var m = saved[s.code];
+      if(!m) return clone(s);
+      var n = clone(s);
+      if(m.stock !== undefined) n.stock = m.stock;
+      if(m.safety !== undefined && m.safety !== null && m.safety !== "") n.safety = m.safety;
+      if(m.store) n.store = m.store;
+      if(m.memo) n.memo = m.memo;
+      if(n.split){
+        if(m.split){
+          n.office = Math.max(0, num(m.office, n.office));
+          n.officeMin = Math.max(0, num(m.officeMin, n.officeMin));
+          n.warehouse = Math.max(0, num(m.warehouse, n.warehouse));
+        }else if(m.stock !== null && m.stock !== undefined && m.stock !== ""){
+          n.office = Math.max(0, num(m.stock, n.office));
+        }
+      }
+      return n;
+    });
+    d.items.forEach(function(it){
+      var known = SEED.some(function(s){ return s.code === it.code; });
+      if(it && it.code && !known) items.push(it);
+    });
+    return items.map(normalize);
   }
 
   function loadState(){
@@ -590,27 +712,18 @@
           return {items:d.items, updatedAt:d.updatedAt || null, migrated:filled ? "fill" : null};
         }
       }
-      var oldRaw = localStorage.getItem(OLD_KEY);
-      if(oldRaw){
-        var od = JSON.parse(oldRaw);
-        if(od && Array.isArray(od.items) && od.items.length){
-          var saved = {};
-          od.items.forEach(function(it){ if(it && it.code) saved[it.code] = it; });
-          var items = SEED.map(function(s){
-            var m = saved[s.code];
-            if(!m) return clone(s);
-            var n = clone(s);
-            if(m.stock !== undefined) n.stock = m.stock;
-            if(m.safety !== undefined && m.safety !== null && m.safety !== "") n.safety = m.safety;
-            if(m.store) n.store = m.store;
-            if(m.memo) n.memo = m.memo;
-            return n;
-          });
-          od.items.forEach(function(it){
-            var known = SEED.some(function(s){ return s.code === it.code; });
-            if(it && it.code && !known) items.push(normalize(it));
-          });
-          return {items:items, updatedAt:od.updatedAt || null, migrated:"v1"};
+      var v2raw = localStorage.getItem(OLD_KEY);
+      if(v2raw){
+        var d2 = JSON.parse(v2raw);
+        if(d2 && Array.isArray(d2.items) && d2.items.length){
+          return {items: mergeFrom(d2), updatedAt:d2.updatedAt || null, migrated:"v2"};
+        }
+      }
+      var v1raw = localStorage.getItem(V1_KEY);
+      if(v1raw){
+        var d1 = JSON.parse(v1raw);
+        if(d1 && Array.isArray(d1.items) && d1.items.length){
+          return {items: mergeFrom(d1), updatedAt:d1.updatedAt || null, migrated:"v1"};
         }
       }
       return {items: clone(SEED), updatedAt:null, migrated:null};
@@ -645,6 +758,13 @@
       .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function statusOf(it){
+    if(isSplit(it)){
+      var o = officeStock(it);
+      if(o === null) return "unknown";
+      if(o === 0) return "out";
+      if(o < minOf(it)) return "low";
+      return "ok";
+    }
     if(it.stock === null || it.stock === undefined || it.stock === "") return "unknown";
     if(Number(it.stock) === 0) return "out";
     if(Number(it.stock) <= safe(it)) return "low";
@@ -668,7 +788,7 @@
     var soldout = items.length - selling;
     var low = items.filter(function(i){ return statusOf(i)==="low" || statusOf(i)==="out"; }).length;
     var unknown = items.filter(function(i){ return statusOf(i)==="unknown"; }).length;
-    var total = items.reduce(function(sum,i){ return sum + (statusOf(i)==="unknown" ? 0 : Number(i.stock)); }, 0);
+    var total = items.reduce(function(sum,i){ return sum + (statusOf(i)==="unknown" ? 0 : totalStock(i)); }, 0);
 
     var nNaver = items.filter(function(i){return i.ch==="naver";}).length;
     var nCoupang = items.filter(function(i){return i.ch==="coupang";}).length;
@@ -686,17 +806,56 @@
 
   function chipHTML(f, active){
     var n = state.items.filter(f.test).length;
-    return '<button class="chip" type="button" data-filter="' + f.id + '" aria-pressed="' + active + '">' +
-      esc(f.label) + '<span class="n">' + n + '</span></button>';
+    var cls = "chip" + (f.id === "pickup" ? " chip-pickup" : "");
+    var nTxt = f.unit ? "(" + n + f.unit + ")" : n;
+    return '<button class="' + cls + '" type="button" data-filter="' + f.id + '" aria-pressed="' + active + '">' +
+      esc(f.label) + '<span class="n">' + nTxt + '</span></button>';
   }
   function renderChips(){
     $("chips").innerHTML = FILTERS.map(function(f){ return chipHTML(f, filter===f.id); }).join("");
     $("chChips").innerHTML = CHANNELS.map(function(f){ return chipHTML(f, chFilter===f.id); }).join("");
+    var pc = pickupItems().length;
+    $("pickupCopy").textContent = "🚚 챙길 목록 복사" + (pc ? " (" + pc + "건)" : "");
+  }
+
+  function stepperHTML(value, inputCls, label){
+    return '<div class="stepper">' +
+      '<button class="step-btn" type="button" data-act="dec" aria-label="' + label + ' 1 빼기">−</button>' +
+      '<input type="number" min="0" inputmode="numeric" class="' + inputCls + '" data-act="stock" value="' + (value === null || value === undefined ? "" : value) + '" placeholder="—" aria-label="' + label + ' 수량">' +
+      '<button class="step-btn" type="button" data-act="inc" aria-label="' + label + ' 1 더하기">+</button>' +
+      '</div>';
+  }
+
+  function splitHTML(it){
+    var o = officeStock(it), m = minOf(it), w = whStock(it), need = deficitOf(it);
+    var st = statusOf(it);
+    var stLabel = st === "out" ? "사무실 품절" : (st === "low" ? (w > 0 ? "보충 필요" : "보충·입고 필요") : "사무실 여유");
+    var stCls = st === "ok" ? "b-ok" : (st === "low" && w > 0) ? "b-warn" : "b-bad";
+    var needBadge = need > 0 ? '<span class="need-badge">창고 보충 ' + need + '개</span>' : "";
+    var moveLabel = need > 0 ? "사무실로 +" + need + " 보충" : "사무실로 보충";
+    var moveAttr = need > 0 ? "" : ' disabled title="사무실이 최소 기준 이상이라 보충할 게 없어요"';
+    var whNote = (o < m && w === 0) ? '<span class="wh-hint">창고에도 재고가 없어요 · 입고 필요</span>' : "";
+    return '<div class="split">' +
+      '<div class="side side-office" data-side="office">' +
+        '<div class="side-head"><span class="side-name">사무실 <span class="role">출고용</span></span>' +
+          '<span class="badge ' + stCls + '"><span class="dot"></span>' + stLabel + '</span></div>' +
+        '<div class="side-row">' + stepperHTML(o, "office-input", "사무실 재고") + '</div>' +
+        '<button class="btn-discharge" type="button" data-act="discharge">출고 −1</button>' +
+        '<div class="minline"><label>최소 <input type="number" min="0" inputmode="numeric" class="min-input" value="' + m + '" aria-label="사무실 최소 기준">개</label>' + needBadge + '</div>' +
+        whNote +
+      '</div>' +
+      '<div class="side side-wh" data-side="wh">' +
+        '<div class="side-head"><span class="side-name">포천창고 <span class="role">보관용</span></span>' +
+          '<span class="total-q">' + w + '개</span></div>' +
+        '<div class="side-row">' + stepperHTML(w, "wh-input", "포천창고 재고") + '</div>' +
+        '<button class="btn-move" type="button" data-act="move"' + moveAttr + '>' + moveLabel + '</button>' +
+      '</div>' +
+    '</div>';
   }
 
   function itemHTML(it){
     var st = statusOf(it);
-    var cls = "item" + (it.store==="품절" ? " is-off" : "") + (st==="low" ? " is-low" : "") + (st==="out" ? " is-out" : "");
+    var cls = "item" + (isSplit(it) ? " item-split" : "") + (it.store==="품절" ? " is-off" : "") + (st==="low" ? " is-low" : "") + (st==="out" ? " is-out" : "");
     var badge = '<span class="badge b-' + (st==="ok"?"ok":st==="low"?"warn":st==="out"?"bad":"gray") + '"><span class="dot"></span>' + STATUS_LABEL[st] + '</span>';
     var stockVal = (it.stock === null || it.stock === undefined) ? "" : it.stock;
     var listHTML = (it.list !== null && it.list !== undefined && Number(it.list) > Number(it.price))
@@ -713,7 +872,33 @@
       return '<option value="' + v + '"' + (it.store===v ? " selected" : "") + '>' + v + '</option>';
     }).join("");
 
+    var memoHTML = '<input class="memo" type="text" data-act="memo" value="' + esc(it.memo || "") + '" placeholder="메모 · 옵션 1~4호, 입고 예정 등" aria-label="메모">';
+
+    var qtyHTML;
+    if(isSplit(it)){
+      qtyHTML = splitHTML(it) + memoHTML;
+    }else{
+      qtyHTML = '<div class="fields">' +
+        '<div class="frow">' +
+          '<span class="flabel">재고</span>' +
+          '<div class="stepper">' +
+            '<button class="step-btn" type="button" data-act="dec" aria-label="재고 1 빼기">−</button>' +
+            '<input type="number" min="0" inputmode="numeric" class="stock" data-act="stock" value="' + stockVal + '" placeholder="—" aria-label="재고 수량">' +
+            '<button class="step-btn" type="button" data-act="inc" aria-label="재고 1 더하기">+</button>' +
+          '</div>' +
+          badge +
+          '<span class="safety">안전 <input type="number" min="0" inputmode="numeric" class="safety-input" data-act="safety" value="' + safe(it) + '" aria-label="안전재고"></span>' +
+        '</div>' +
+        memoHTML +
+      '</div>';
+    }
+
+    var headHTML = isSplit(it)
+      ? '<div class="split-head"><span class="trial-badge">시범 · 2곳 관리</span><span class="total-q">총 <b>' + totalStock(it) + '</b>개</span></div>'
+      : "";
+
     return '<article class="' + cls + '" data-id="' + esc(it.code) + '">' +
+      headHTML +
       '<div class="item-top">' +
         '<span class="code">' + esc(it.code) + '</span>' +
         '<div class="names">' +
@@ -730,19 +915,7 @@
         cpHTML +
         linkHTML +
       '</div>' +
-      '<div class="fields">' +
-        '<div class="frow">' +
-          '<span class="flabel">재고</span>' +
-          '<div class="stepper">' +
-            '<button class="step-btn" type="button" data-act="dec" aria-label="재고 1 빼기">−</button>' +
-            '<input type="number" min="0" inputmode="numeric" class="stock" data-act="stock" value="' + stockVal + '" placeholder="—" aria-label="재고 수량">' +
-            '<button class="step-btn" type="button" data-act="inc" aria-label="재고 1 더하기">+</button>' +
-          '</div>' +
-          badge +
-          '<span class="safety">안전 <input type="number" min="0" inputmode="numeric" class="safety-input" data-act="safety" value="' + safe(it) + '" aria-label="안전재고"></span>' +
-        '</div>' +
-        '<input class="memo" type="text" data-act="memo" value="' + esc(it.memo || "") + '" placeholder="메모 · 옵션 1~4호, 입고 예정 등" aria-label="메모">' +
-      '</div>' +
+      qtyHTML +
     '</article>';
   }
 
@@ -750,7 +923,9 @@
     var shown = state.items.filter(matches);
     $("listCnt").textContent = shown.length;
     if(!shown.length){
-      listEl.innerHTML = '<div class="empty"><b>조건에 맞는 상품이 없어요</b>검색어나 필터를 바꿔 보세요.</div>';
+      listEl.innerHTML = filter === "pickup"
+        ? '<div class="empty"><b>지금은 창고에서 챙길 게 없어요</b>사무실 재고가 최소 기준 밑으로 떨어지고 포천창고에 재고가 있으면 여기에 모입니다.</div>'
+        : '<div class="empty"><b>조건에 맞는 상품이 없어요</b>검색어나 필터를 바꿔 보세요.</div>';
       return;
     }
     listEl.innerHTML = shown.map(itemHTML).join("");
@@ -767,18 +942,43 @@
   /* ── events ─────────────────────────── */
   listEl.addEventListener("click", function(e){
     var btn = e.target.closest("button[data-act]");
-    if(!btn) return;
+    if(!btn || btn.disabled) return;
     var card = btn.closest("[data-id]");
     if(!card) return;
     var it = find(card.getAttribute("data-id"));
     if(!it) return;
     var act = btn.getAttribute("data-act");
-    if(act === "inc"){
-      it.stock = (it.stock === null || it.stock === undefined) ? 1 : Number(it.stock) + 1;
+    if(act === "inc" || act === "dec"){
+      var delta = act === "inc" ? 1 : -1;
+      var side = btn.closest("[data-side]");
+      if(isSplit(it) && side){
+        var key = side.getAttribute("data-side") === "office" ? "office" : "warehouse";
+        it[key] = Math.max(0, num(it[key], 0) + delta);
+      }else{
+        it.stock = (it.stock === null || it.stock === undefined) ? (delta > 0 ? 1 : 0) : Math.max(0, Number(it.stock) + delta);
+      }
       saveState(); renderSummary(); renderChips(); renderList();
-    }else if(act === "dec"){
-      it.stock = (it.stock === null || it.stock === undefined) ? 0 : Math.max(0, Number(it.stock) - 1);
+    }else if(act === "discharge"){
+      var before = {office: num(it.office,0), warehouse: num(it.warehouse,0)};
+      if(before.office <= 0){ toast(it.short + " · 사무실 재고가 이미 0개예요"); return; }
+      it.office = before.office - 1;
       saveState(); renderSummary(); renderChips(); renderList();
+      var need = deficitOf(it);
+      toast("출고 −1 · 사무실 " + it.office + "개" + (need > 0 ? " · 창고에서 " + need + "개 챙길 것" : ""), function(){
+        it.office = before.office; it.warehouse = before.warehouse;
+        saveState(); renderAll(); toast("출고를 되돌렸어요");
+      });
+    }else if(act === "move"){
+      var n = deficitOf(it);
+      if(n <= 0){ toast("보충할 게 없어요 · 사무실 " + officeStock(it) + "개 / 최소 " + minOf(it) + "개"); return; }
+      var snap = {office: num(it.office,0), warehouse: num(it.warehouse,0)};
+      it.office = snap.office + n;
+      it.warehouse = Math.max(0, snap.warehouse - n);
+      saveState(); renderSummary(); renderChips(); renderList();
+      toast("포천창고에서 " + n + "개 보충 · 사무실 " + it.office + "개 · 창고 " + it.warehouse + "개", function(){
+        it.office = snap.office; it.warehouse = snap.warehouse;
+        saveState(); renderAll(); toast("보충을 되돌렸어요");
+      });
     }else if(act === "del"){
       deleteItem(it);
     }
@@ -790,7 +990,19 @@
     if(!card) return;
     var it = find(card.getAttribute("data-id"));
     if(!it) return;
-    if(t.classList.contains("stock")){
+    if(t.classList.contains("office-input")){
+      var ov = t.value.trim();
+      it.office = ov === "" ? 0 : Math.max(0, parseInt(ov,10) || 0);
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(t.classList.contains("wh-input")){
+      var wv = t.value.trim();
+      it.warehouse = wv === "" ? 0 : Math.max(0, parseInt(wv,10) || 0);
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(t.classList.contains("min-input")){
+      var mv = t.value.trim();
+      it.officeMin = mv === "" ? 0 : Math.max(0, parseInt(mv,10) || 0);
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(t.classList.contains("stock")){
       var v = t.value.trim();
       if(v === ""){ it.stock = null; }
       else { var n = parseInt(v,10); it.stock = isNaN(n) ? null : Math.max(0, n); }
@@ -942,13 +1154,18 @@
     return s;
   }
   function exportCSV(){
-    var head = ["상품코드","상품명","카테고리","판매채널","판매가","정가","판매상태","재고수량","안전재고","재고상태","쿠팡가 참고","메모","상품링크"];
+    var head = ["상품코드","상품명","카테고리","판매채널","판매가","정가","판매상태","재고수량","안전재고","사무실재고","사무실최소기준","포천창고재고","재고상태","쿠팡가 참고","메모","상품링크"];
     var rows = [head.map(csvCell).join(",")];
     state.items.forEach(function(it){
       rows.push([
         it.code, it.full || it.short, it.cat, (CH_LABEL[it.ch] || "네이버"),
         (it.price === null ? "" : it.price), (it.list === null ? "" : it.list),
-        it.store, (it.stock === null ? "" : it.stock), safe(it),
+        it.store,
+        isSplit(it) ? totalStock(it) : (it.stock === null ? "" : it.stock),
+        safe(it),
+        isSplit(it) ? officeStock(it) : "",
+        isSplit(it) ? minOf(it) : "",
+        isSplit(it) ? whStock(it) : "",
         STATUS_LABEL[statusOf(it)], it.cp || "", it.memo || "", it.url || ""
       ].map(csvCell).join(","));
     });
@@ -977,12 +1194,60 @@
     toast("처음 상태로 초기화했어요");
   });
 
+  /* ── 창고에서 챙길 목록 ─────────────── */
+  function pickupItems(){
+    return state.items.filter(needRestock).sort(function(a,b){ return a.code < b.code ? -1 : 1; });
+  }
+  function pickupText(){
+    var arr = pickupItems();
+    var d = new Date();
+    var stamp = (d.getMonth()+1) + "/" + String(d.getDate()).padStart(2,"0") + " " +
+      String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
+    var lines = ["🚚 포천창고에서 챙겨올 것 (" + arr.length + "건)", ""];
+    arr.forEach(function(it, i){
+      lines.push((i+1) + ". " + it.code + " " + it.short);
+      lines.push("   사무실 " + officeStock(it) + " / 최소 " + minOf(it) + " → " + deficitOf(it) + "개 챙기기 (창고 " + whStock(it) + "개 남음)");
+    });
+    lines.push("", "천석가마 재고관리 · " + stamp);
+    return lines.join("\n");
+  }
+  function legacyCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    ta.remove();
+    if(ok) done(); else toast("복사가 안 됐어요 · 길게 눌러 직접 복사해 주세요");
+  }
+  function copyPickup(){
+    var arr = pickupItems();
+    if(!arr.length){ toast("지금은 창고에서 챙길 게 없어요"); return; }
+    var text = pickupText();
+    var done = function(){ toast("챙길 목록 " + arr.length + "건 복사됨 · 카톡에 붙여넣기"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done); });
+    }else{
+      legacyCopy(text, done);
+    }
+  }
+  $("pickupCopy").addEventListener("click", copyPickup);
+
   /* ── init ───────────────────────────── */
   renderAll();
   if(state.migrated){
     saveState();
     renderAll();
-    toast(state.migrated === "v1" ? "기존 v1 재고 기록을 이어받아 27종으로 저장했어요" : "새 쿠팡 상품 10종을 목록에 채웠어요");
+    toast(state.migrated === "v1"
+      ? "기존 v1 재고 기록을 이어받아 27종으로 저장했어요"
+      : state.migrated === "v2"
+        ? "v2 재고를 그대로 이어받고, P01·P02만 사무실·포천창고 2곳 시범으로 열었어요"
+        : "새 쿠팡 상품 10종을 목록에 채웠어요");
   }
   if(state.updatedAt){
     try{
