@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241F19">
+<title>천석가마 재고관리 (기본틀)</title>
+<meta name="description" content="천석가마 네이버 스마트스토어 상품 17종 재고관리 기본틀. 재고 수량·안전재고·메모를 입력하고 CSV로 내보낼 수 있습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#F6F2EA;
+    --card:#FFFDF8;
+    --ink:#241F19;
+    --ink2:#4B4237;
+    --sub:#7C7264;
+    --line:#E5DACA;
+    --line2:#EFE7D8;
+    --bronze:#8A5F33;
+    --bronze-bg:#F2E5D1;
+    --ok:#2C6A4E;
+    --ok-bg:#E5F1E9;
+    --warn:#9C640F;
+    --warn-bg:#FAEDD6;
+    --bad:#9E3A2B;
+    --bad-bg:#F8E2DD;
+    --gray-bg:#ECE7DE;
+    --shadow:0 1px 2px rgba(36,31,25,.05),0 10px 24px -18px rgba(36,31,25,.45);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    font-size:15px;line-height:1.55;letter-spacing:-0.02em;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  button,input,select{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inherit}
+  a{color:inherit}
+  .wrap{padding-bottom:60px}
+  main{max-width:1180px;margin:0 auto;padding:16px 14px 0}
+
+  /* ── HEADER ───────────────────────────── */
+  header.hero{
+    position:relative;overflow:hidden;color:#F8F3E9;
+    padding:26px 18px 22px;
+    background:
+      radial-gradient(120% 100% at 88% -20%, rgba(196,158,100,.30) 0%, rgba(138,95,51,0) 60%),
+      radial-gradient(80% 60% at 0% 0%, rgba(120,96,64,.28) 0%, rgba(120,96,64,0) 60%),
+      linear-gradient(155deg,#2F2A23 0%,#241F19 52%,#1B1712 100%);
+  }
+  header.hero::after{
+    content:"";position:absolute;right:-40px;bottom:-70px;width:260px;height:260px;border-radius:50%;
+    border:1px solid rgba(226,199,152,.14);
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:11px}
+  .seal{
+    width:42px;height:42px;flex:0 0 42px;border-radius:10px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,#B98B54,#8A5F33);
+    color:#FFF8EC;font-family:"Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif;
+    font-size:22px;font-weight:700;letter-spacing:0;
+    box-shadow:inset 0 0 0 1px rgba(255,248,236,.35),0 6px 16px -10px rgba(0,0,0,.9);
+  }
+  .brand-text .shop{
+    font-size:11.5px;font-weight:600;letter-spacing:.14em;color:#D9C4A4;text-transform:uppercase;
+  }
+  .brand-text h1{
+    margin:1px 0 0;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-0.03em;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .brand-text h1 .sub-badge{
+    font-size:11px;font-weight:700;letter-spacing:-0.01em;color:#2A241D;
+    background:#E7D2AF;border-radius:999px;padding:3px 9px;
+  }
+  .hero-desc{margin:12px 0 0;font-size:13px;line-height:1.6;color:#CDBFA9;max-width:640px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+  .btn{
+    appearance:none;cursor:pointer;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);border-radius:11px;padding:9px 13px;font-size:13px;font-weight:700;
+    display:inline-flex;align-items:center;gap:6px;transition:transform .12s,box-shadow .12s,background .12s;
+    text-decoration:none;
+  }
+  .btn:hover{box-shadow:0 4px 14px -10px rgba(36,31,25,.7)}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(160deg,#C79A63,#9C6C3B);color:#FFF8EC;border-color:transparent}
+  .btn-ghost-dark{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#F5ECDD}
+  .btn-ghost-dark:hover{background:rgba(255,255,255,.12)}
+  .btn-sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+  .btn-danger{color:var(--bad);border-color:#EBD3CC;background:#FFF9F7}
+  .note-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+    color:#E6D8C2;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;padding:5px 10px;
+  }
+  .note-badge .dot{width:6px;height:6px;border-radius:50%;background:#8FD3A8;flex:0 0 6px}
+
+  /* ── MAIN ─────────────────────────────── */
+
+  /* summary */
+  .summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  @media(min-width:820px){.summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:13px 14px 12px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .stat .k{font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:5px}
+  .stat .v{margin-top:3px;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:13px;font-weight:700;color:var(--sub);margin-left:3px;letter-spacing:-0.02em}
+  .stat .d{margin-top:2px;font-size:11.5px;color:var(--sub);font-weight:500}
+  .stat.warn .v{color:var(--warn)}
+  .stat.bad .v{color:var(--bad)}
+
+  /* toolbar */
+  .toolbar{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px}
+  .search-row{display:flex;gap:8px;align-items:center}
+  .search{position:relative;flex:1 1 auto;min-width:0}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--sub)}
+  .search input{
+    width:100%;padding:11px 34px 11px 34px;border-radius:11px;border:1px solid var(--line);
+    background:#FBF7F0;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .search input:focus{border-color:#C9A87A;box-shadow:0 0 0 3px rgba(201,168,122,.18)}
+  .search .clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:var(--sub);
+    cursor:pointer;font-size:16px;line-height:1;display:none;
+  }
+  .search .clear.on{display:block}
+  .chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;appearance:none;cursor:pointer;border:1px solid var(--line);background:#FBF7F0;
+    color:var(--ink2);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip .n{font-weight:700;color:var(--sub);font-size:11px;margin-left:3px}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#F8F3E9}
+  .chip[aria-pressed="true"] .n{color:#D9C4A4}
+  .chip:focus-visible,.btn:focus-visible,.icon-btn:focus-visible,.step-btn:focus-visible{outline:3px solid rgba(201,168,122,.5);outline-offset:2px}
+
+  .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2)}
+  .actions .spacer{flex:1 1 auto}
+  .saved{
+    font-size:11.5px;color:var(--sub);font-weight:600;display:inline-flex;align-items:center;gap:5px;
+  }
+  .saved .dot{width:6px;height:6px;border-radius:50%;background:#7DBB97}
+
+  /* list header */
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 4px 8px}
+  .list-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px}
+  .list-head .cnt{font-size:11.5px;font-weight:700;color:var(--bronze);background:var(--bronze-bg);padding:2px 8px;border-radius:999px}
+  .list-head .hint{font-size:11.5px;color:var(--sub);font-weight:500}
+
+  /* items */
+  .grid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+  @media(min-width:1120px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .item{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:13px 14px 12px;display:flex;flex-direction:column;gap:9px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .item.is-off{background:#FBF6EE}
+  .item.is-low{border-color:#EBD3AC}
+  .item.is-out{border-color:#E8C4BB}
+  .item-top{display:flex;align-items:flex-start;gap:8px}
+  .code{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--bronze);
+    background:var(--bronze-bg);border-radius:6px;padding:3px 6px;margin-top:2px;font-variant-numeric:tabular-nums;
+  }
+  .names{flex:1 1 auto;min-width:0}
+  .names .short{margin:0;font-size:15px;font-weight:800;line-height:1.35;letter-spacing:-0.025em}
+  .names .full{
+    margin-top:2px;font-size:11.5px;color:var(--sub);line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .icon-btn{
+    flex:0 0 auto;appearance:none;border:1px solid transparent;background:transparent;color:#A79C8C;
+    width:28px;height:28px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1;display:grid;place-items:center;
+  }
+  .icon-btn:hover{background:var(--bad-bg);color:var(--bad);border-color:#EFD3CB}
+
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .tag{
+    font-size:11px;font-weight:700;color:var(--ink2);background:#F2ECE1;border:1px solid var(--line2);
+    border-radius:6px;padding:2px 7px;
+  }
+  .price{font-size:13.5px;font-weight:800;color:var(--bronze);font-variant-numeric:tabular-nums}
+  .price .list{font-size:11.5px;font-weight:600;color:#A99D8B;text-decoration:line-through;margin-left:5px}
+  .plink{
+    margin-left:auto;font-size:11.5px;font-weight:700;color:var(--sub);text-decoration:none;
+    border-bottom:1px solid transparent;white-space:nowrap;
+  }
+  .plink:hover{color:var(--bronze);border-bottom-color:#D9C4A4}
+
+  .fields{display:flex;flex-direction:column;gap:7px;padding-top:9px;border-top:1px dashed var(--line2)}
+  .frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+  .flabel{font-size:12px;font-weight:700;color:var(--sub);flex:0 0 auto;width:52px}
+  .stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#FBF7F0}
+  .step-btn{
+    appearance:none;border:0;background:transparent;width:32px;height:32px;cursor:pointer;
+    font-size:17px;font-weight:700;color:var(--ink2);display:grid;place-items:center;
+  }
+  .step-btn:hover{background:#F1E8D9}
+  .stepper input{
+    width:52px;height:32px;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);
+    background:#FFFDF8;text-align:center;font-weight:800;font-size:14px;outline:none;
+    font-variant-numeric:tabular-nums;-moz-appearance:textfield;
+  }
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .stepper input:focus{background:#FFF6E8}
+  .badge{
+    font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:4px;
+  }
+  .b-ok{color:var(--ok);background:var(--ok-bg)}
+  .b-warn{color:var(--warn);background:var(--warn-bg)}
+  .b-bad{color:var(--bad);background:var(--bad-bg)}
+  .b-gray{color:var(--sub);background:var(--gray-bg)}
+  .badge .dot{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .safety{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);font-weight:600}
+  .safety input{
+    width:44px;height:28px;border:1px solid var(--line);border-radius:8px;background:#FBF7F0;
+    text-align:center;font-size:12.5px;font-weight:700;outline:none;font-variant-numeric:tabular-nums;
+  }
+  .safety input:focus{border-color:#C9A87A;background:#FFF6E8}
+  .store{
+    appearance:none;border:1px solid var(--line);border-radius:8px;background:#FBF7F0;
+    font-size:11.5px;font-weight:700;padding:4px 22px 4px 8px;cursor:pointer;outline:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%237C7264' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 7px center;
+  }
+  .store[data-v="품절"]{color:var(--bad);border-color:#EBD3CC;background-color:#FDF3F0}
+  .memo{
+    width:100%;border:1px solid var(--line);border-radius:9px;background:#FBF7F0;
+    padding:7px 9px;font-size:12.5px;outline:none;
+  }
+  .memo::placeholder{color:#B3A794}
+  .memo:focus{border-color:#C9A87A;background:#FFF6E8}
+
+  /* empty */
+  .empty{
+    background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:34px 18px;text-align:center;color:var(--sub);font-size:13.5px;
+  }
+  .empty b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+
+  /* footer */
+  .foot{
+    margin:22px 4px 0;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--sub);line-height:1.7;
+  }
+  .foot b{color:var(--ink2)}
+  .foot-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+
+  /* fab */
+  .fab{
+    position:fixed;right:16px;bottom:18px;z-index:40;
+    width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
+    background:linear-gradient(160deg,#B98B54,#8A5F33);color:#FFF8EC;font-size:26px;line-height:1;
+    box-shadow:0 12px 24px -10px rgba(80,52,24,.75),inset 0 0 0 1px rgba(255,248,236,.3);
+    display:grid;place-items:center;
+  }
+  .fab:active{transform:translateY(1px)}
+  @media(min-width:760px){.fab{display:none}}
+
+  /* dialog */
+  dialog#addDlg{
+    border:0;padding:0;border-radius:18px;width:min(480px,calc(100vw - 24px));
+    max-height:min(88vh,760px);background:var(--card);color:var(--ink);
+    box-shadow:0 30px 70px -20px rgba(20,15,10,.55);
+  }
+  dialog#addDlg::backdrop{background:rgba(28,23,18,.55);backdrop-filter:blur(3px)}
+  .dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line2)}
+  .dlg-head h3{margin:0;font-size:16.5px;font-weight:800}
+  .dlg-head .x{appearance:none;border:0;background:transparent;font-size:22px;line-height:1;color:var(--sub);cursor:pointer;width:32px;height:32px;border-radius:8px}
+  .dlg-head .x:hover{background:#F2ECE1}
+  .dlg-body{padding:14px 18px;display:flex;flex-direction:column;gap:11px;overflow:auto;max-height:calc(88vh - 140px)}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:4px}
+  .field input,.field select,.field textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;background:#FBF7F0;
+    padding:9px 11px;font-size:14px;outline:none;
+  }
+  .field textarea{resize:vertical;min-height:56px}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:#C9A87A;background:#FFF6E8;box-shadow:0 0 0 3px rgba(201,168,122,.16)}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dlg-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 18px 16px;border-top:1px solid var(--line2);background:#FCF8F2;border-radius:0 0 18px 18px}
+  .req{color:var(--bad);margin-left:2px}
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:60;
+    background:#26211B;color:#F8F3E9;border-radius:12px;padding:10px 12px 10px 14px;
+    font-size:13px;font-weight:600;display:flex;align-items:center;gap:12px;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.8);opacity:0;pointer-events:none;
+    transition:opacity .2s,transform .2s;max-width:calc(100vw - 28px);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast button{
+    appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);
+    color:#F5E9D5;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">石</div>
+        <div class="brand-text">
+          <div class="shop">천석가마 · 스마트스토어</div>
+          <h1>재고관리 <span class="sub-badge">기본틀 v1</span></h1>
+        </div>
+      </div>
+      <p class="hero-desc">천석가마 자연돌 회접시 17종의 재고를 한 화면에서 확인하고 수정하세요. 바꾼 내용은 이 브라우저에 자동 저장됩니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://smartstore.naver.com/cheonseock" target="_blank" rel="noopener">스마트스토어 열기 ↗</a>
+        <button class="btn btn-ghost-dark" type="button" id="csvTop">CSV 내보내기</button>
+        <span class="note-badge"><span class="dot"></span>이 브라우저에 임시 저장 · 구글 시트 연동은 다음 단계</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 요약 -->
+    <section class="summary" aria-label="재고 요약">
+      <div class="stat">
+        <div class="k">전체 상품</div>
+        <div class="v" id="sTotal">17<small>종</small></div>
+        <div class="d" id="sTotalD">스마트스토어 등록 상품</div>
+      </div>
+      <div class="stat">
+        <div class="k">판매중 / 품절</div>
+        <div class="v" id="sStore">16<small>/ 1</small></div>
+        <div class="d">스토어 표시 상태 기준</div>
+      </div>
+      <div class="stat warn" id="sLowCard">
+        <div class="k">재고 부족</div>
+        <div class="v" id="sLow">0<small>종</small></div>
+        <div class="d" id="sLowD">안전재고 이하 · 품절 포함</div>
+      </div>
+      <div class="stat">
+        <div class="k">총 재고 수량</div>
+        <div class="v" id="sStock">0<small>개</small></div>
+        <div class="d" id="sStockD">재고 미확인 16종</div>
+      </div>
+    </section>
+
+    <!-- 검색·필터 -->
+    <section class="toolbar" aria-label="검색과 필터">
+      <div class="search-row">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="상품명·카테고리·메모 검색" autocomplete="off" aria-label="상품 검색">
+          <button class="clear" id="qClear" type="button" aria-label="검색어 지우기">×</button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+      <div class="actions">
+        <button class="btn btn-sm" type="button" id="addBtn">+ 상품/옵션 추가</button>
+        <button class="btn btn-sm" type="button" id="csvBtn">CSV 내보내기</button>
+        <button class="btn btn-sm btn-danger" type="button" id="resetBtn">초기화</button>
+        <span class="spacer"></span>
+        <span class="saved" id="savedAt"><span class="dot"></span>자동 저장 켜짐</span>
+      </div>
+    </section>
+
+    <div class="list-head">
+      <h2>상품 목록 <span class="cnt" id="listCnt">17</span></h2>
+      <span class="hint">재고·안전재고·메모는 바로 수정</span>
+    </div>
+
+    <div class="grid" id="list"></div>
+
+    <div class="foot">
+      <b>기본틀 안내</b> · 지금은 이 브라우저(localStorage)에만 저장됩니다. 다른 기기나 직원과 함께 쓰려면 <b>CSV 내보내기</b>로 백업하고, 다음 단계에서 구글 시트 연동을 붙이면 됩니다.<br>
+      재고 수량이 비어 있으면 <b>미확인</b>으로 표시되고, 0이면 <b>품절</b>, 안전재고 이하이면 <b>부족</b>으로 바뀝니다.
+      <div class="foot-actions">
+        <button class="btn btn-sm" type="button" id="addBtn2">+ 상품/옵션 추가</button>
+        <button class="btn btn-sm" type="button" id="csvBtn2">CSV 내보내기</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button class="fab" type="button" id="fab" aria-label="상품 추가">+</button>
+
+<dialog id="addDlg" aria-labelledby="addTitle">
+  <form id="addForm">
+    <div class="dlg-head">
+      <h3 id="addTitle">상품 / 옵션 추가</h3>
+      <button class="x" type="button" id="dlgClose" aria-label="닫기">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="fName">상품명<span class="req">*</span></label>
+        <input id="fName" name="name" required placeholder="예: 옥돌 회접시 원형 5호 (옵션)">
+      </div>
+      <div class="f2">
+        <div class="field">
+          <label for="fCat">카테고리</label>
+          <select id="fCat" name="cat">
+            <option>옥돌</option>
+            <option>옥돌·도마</option>
+            <option>약돌</option>
+            <option>너울·도마</option>
+            <option>너울·세트</option>
+            <option>세트</option>
+            <option>봉</option>
+            <option>기타</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fStore">스토어 상태</label>
+          <select id="fStore" name="store"><option>판매중</option><option>품절</option></select>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="field">
+          <label for="fPrice">판매가(원)</label>
+          <input id="fPrice" name="price" type="number" min="0" inputmode="numeric" placeholder="예: 42000">
+        </div>
+        <div class="field">
+          <label for="fStock">재고 수량</label>
+          <input id="fStock" name="stock" type="number" min="0" inputmode="numeric" placeholder="비우면 미확인">
+        </div>
+      </div>
+      <div class="f2">
+        <div class="field">
+          <label for="fSafety">안전재고</label>
+          <input id="fSafety" name="safety" type="number" min="0" inputmode="numeric" value="5">
+        </div>
+        <div class="field">
+          <label for="fList">정가(원)</label>
+          <input id="fList" name="list" type="number" min="0" inputmode="numeric" placeholder="선택">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fMemo">메모</label>
+        <textarea id="fMemo" name="memo" placeholder="옵션 1~4호, 거래처, 입고 예정일 등"></textarea>
+      </div>
+      <div class="field">
+        <label for="fUrl">스마트스토어 링크</label>
+        <input id="fUrl" name="url" type="url" placeholder="https://smartstore.naver.com/cheonseock/products/…">
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" type="button" id="dlgCancel">취소</button>
+      <button class="btn btn-gold" type="submit">추가하기</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAct" hidden>되돌리기</button></div>
+
+<script>
+(function(){
+  "use strict";
+  const KEY = "cheonseok-inventory-v1";
+  const STORE = "https://smartstore.naver.com/cheonseock";
+
+  const SEED = [
+    {code:"P01", short:"원형 옥돌 회접시 (옵션선택)", full:"천석가마 원형 천연 옥돌 회접시 육회 세꼬시 신선 플레이팅 돌그릇 (옵션선택)", cat:"옥돌", price:42000, list:64000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10005241623"},
+    {code:"P02", short:"참치 너울 사각도마 1호", full:"회접시 회 돌 접시 플레이팅 참치 너울사각도마 1호", cat:"너울·도마", price:20000, list:25000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/11701626676"},
+    {code:"P03", short:"너울 세트 1호 · 40,000원", full:"회접시 회 돌 접시 플레이팅 참치 너울 [세트] 평면형 + 프레임 포함 1호", cat:"너울·세트", price:40000, list:55000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/11695959737"},
+    {code:"P04", short:"참치 너울 볼록봉", full:"회접시 회 플레이팅 참치 너울 볼록봉", cat:"봉", price:7400, list:null, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/11845888900"},
+    {code:"P05", short:"너울 세트 1호 · 31,000원", full:"회접시 회 돌 접시 플레이팅 참치 너울 [세트] 평면형 + 프레임 포함 1호 (31,000원)", cat:"너울·세트", price:31000, list:45000, store:"판매중", stock:null, safety:5, memo:"P03과 같은 구성, 가격 다른 옵션", url:STORE+"/products/11701559961"},
+    {code:"P06", short:"옥돌 원형접시 4호", full:"옥돌 회 돌 고기 육회 플레이팅 접시 그릇 세꼬시 원형접시 4호", cat:"옥돌", price:36000, list:40000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/11386651326"},
+    {code:"P07", short:"맷돌형 세트 1호 (프레임 포함)", full:"회접시 회 돌접시 플레이팅, [세트] 맷돌형 + 프레임포함 1호", cat:"세트", price:46000, list:62000, store:"품절", stock:0, safety:5, memo:"", url:STORE+"/products/10165293682"},
+    {code:"P08", short:"옥돌 정사각접시 2호", full:"옥돌 회 돌 고기 육회 플레이팅 고기 접시 그릇 정사각접시 2호", cat:"옥돌", price:26000, list:67000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10093431777"},
+    {code:"P09", short:"옥돌 오목도마 3호", full:"옥돌 회 돌 고기 육회 플레이팅 고기 접시 그릇 오목도마 3호", cat:"옥돌·도마", price:30000, list:null, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10046220110"},
+    {code:"P10", short:"옥돌 웰빙반달도마 1호", full:"옥돌 회 돌 고기 육회 플레이팅 세꼬시 접시 그릇 웰빙반달도마 1호", cat:"옥돌·도마", price:20000, list:40000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10045817104"},
+    {code:"P11", short:"옥돌 웰빙사각도마 1호 (H20)", full:"옥돌 회 돌 고기 육회 플레이팅 세꼬시 접시 그릇 웰빙사각도마(H20) 1호", cat:"옥돌·도마", price:17000, list:46000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10045719398"},
+    {code:"P12", short:"사각 천연 약돌 회접시 (옵션선택)", full:"천석가마 사각 천연 약돌 회접시 육회 세꼬시 신선 플레이팅 돌그릇 (옵션선택)", cat:"약돌", price:40000, list:71000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10032461885"},
+    {code:"P13", short:"약돌 원형볼록세트 1호", full:"회 돌 고기 육회 플레이팅 세꼬시 접시 그릇 약돌원형볼록세트 1호", cat:"약돌", price:45000, list:50000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10031474870"},
+    {code:"P14", short:"사각 옥돌 회접시 대형 세트 (옵션)", full:"천석가마 사각 옥돌 회접시 대형 육회 세꼬시 플레이팅 홈마카세 돌그릇 세트 (옵션선택)", cat:"옥돌", price:44000, list:75000, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/10008692804"},
+    {code:"P15", short:"약돌 사시미 볼록봉 1호", full:"약돌 사시미봉 회봉 회 플레이팅 볼록봉 1호", cat:"봉", price:6400, list:null, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/9975037259"},
+    {code:"P16", short:"도자기 사시미 볼록봉", full:"도자기 사시미봉 회 플레이팅 볼록봉", cat:"봉", price:5200, list:null, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/9974927912"},
+    {code:"P17", short:"옥돌 사시미 민자봉 1호", full:"옥돌 사시미봉 회봉 회 플레이팅 민자봉 1호", cat:"봉", price:5900, list:null, store:"판매중", stock:null, safety:5, memo:"", url:STORE+"/products/9970059839"}
+  ];
+
+  const FILTERS = [
+    {id:"all", label:"전체", test:function(){return true;}},
+    {id:"okdol", label:"옥돌", test:function(it){return it.cat.indexOf("옥돌")===0;}},
+    {id:"yakdol", label:"약돌", test:function(it){return it.cat.indexOf("약돌")===0;}},
+    {id:"neoul", label:"너울·세트", test:function(it){return it.cat.indexOf("너울")===0 || it.cat==="세트";}},
+    {id:"bong", label:"봉", test:function(it){return it.cat==="봉";}},
+    {id:"low", label:"부족/품절", test:function(it){return it.stock!==null && it.stock<=safe(it);}}
+  ];
+
+  let state = loadState();
+  let filter = "all";
+  let query = "";
+  let lastDeleted = null;
+  let toastTimer = null;
+
+  const $ = function(id){ return document.getElementById(id); };
+  const listEl = $("list");
+
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function safe(it){ var s = Number(it.safety); return isNaN(s) ? 0 : s; }
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return {items: clone(SEED), updatedAt:null};
+      var d = JSON.parse(raw);
+      if(!d || !Array.isArray(d.items) || !d.items.length) return {items: clone(SEED), updatedAt:null};
+      d.items.forEach(function(it){
+        if(it.stock === undefined) it.stock = null;
+        if(it.safety === undefined || it.safety === null || it.safety === "") it.safety = 5;
+        if(!it.store) it.store = "판매중";
+        if(!it.short) it.short = it.full || it.name || "상품";
+        if(!it.full) it.full = it.short;
+        if(!it.cat) it.cat = "기타";
+        if(!it.url) it.url = "";
+        if(!it.memo) it.memo = "";
+        if(!it.code) it.code = "P--";
+      });
+      return {items:d.items, updatedAt:d.updatedAt || null};
+    }catch(e){
+      return {items: clone(SEED), updatedAt:null};
+    }
+  }
+
+  function saveState(){
+    state.updatedAt = new Date().toISOString();
+    try{
+      localStorage.setItem(KEY, JSON.stringify(state));
+      $("savedAt").innerHTML = '<span class="dot"></span>자동 저장됨 · ' + timeLabel();
+    }catch(e){
+      $("savedAt").innerHTML = '<span class="dot" style="background:#C0574A"></span>이 브라우저에 저장할 수 없어요';
+    }
+  }
+
+  function timeLabel(){
+    try{
+      return new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});
+    }catch(e){ return ""; }
+  }
+
+  function won(n){
+    if(n === null || n === undefined || n === "" || isNaN(Number(n))) return "가격 미정";
+    return Number(n).toLocaleString("ko-KR") + "원";
+  }
+  function esc(s){
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function statusOf(it){
+    if(it.stock === null || it.stock === undefined || it.stock === "") return "unknown";
+    if(Number(it.stock) === 0) return "out";
+    if(Number(it.stock) <= safe(it)) return "low";
+    return "ok";
+  }
+  const STATUS_LABEL = {ok:"여유", low:"부족", out:"품절", unknown:"미확인"};
+
+  function matches(it){
+    var f = FILTERS.filter(function(x){return x.id===filter;})[0] || FILTERS[0];
+    if(!f.test(it)) return false;
+    if(!query) return true;
+    var hay = (it.short + " " + it.full + " " + it.cat + " " + (it.memo||"") + " " + it.code).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  function renderSummary(){
+    var items = state.items;
+    var selling = items.filter(function(i){return i.store !== "품절";}).length;
+    var soldout = items.length - selling;
+    var low = items.filter(function(i){ return statusOf(i)==="low" || statusOf(i)==="out"; }).length;
+    var unknown = items.filter(function(i){ return statusOf(i)==="unknown"; }).length;
+    var total = items.reduce(function(sum,i){ return sum + (statusOf(i)==="unknown" ? 0 : Number(i.stock)); }, 0);
+
+    $("sTotal").innerHTML = items.length + '<small>종</small>';
+    $("sTotalD").textContent = items.length === SEED.length ? "스마트스토어 등록 상품" : "스마트스토어 " + SEED.length + "종 + 추가 " + (items.length - SEED.length) + "종";
+    $("sStore").innerHTML = selling + '<small>/ ' + soldout + '</small>';
+    $("sLow").innerHTML = low + '<small>종</small>';
+    $("sStock").innerHTML = total.toLocaleString("ko-KR") + '<small>개</small>';
+    $("sLowCard").className = "stat" + (low ? " bad" : "");
+    $("sStockD").textContent = unknown ? "재고 미확인 " + unknown + "종" : "입력된 재고 합계";
+    $("sLowD").textContent = low ? "안전재고 이하 · 품절 포함" : "안전재고 이하 · 품절 포함";
+  }
+
+  function renderChips(){
+    var html = "";
+    FILTERS.forEach(function(f){
+      var n = state.items.filter(f.test).length;
+      html += '<button class="chip" type="button" data-filter="' + f.id + '" aria-pressed="' + (filter===f.id) + '">' +
+        esc(f.label) + '<span class="n">' + n + '</span></button>';
+    });
+    $("chips").innerHTML = html;
+  }
+
+  function itemHTML(it){
+    var st = statusOf(it);
+    var cls = "item" + (it.store==="품절" ? " is-off" : "") + (st==="low" ? " is-low" : "") + (st==="out" ? " is-out" : "");
+    var badge = '<span class="badge b-' + (st==="ok"?"ok":st==="low"?"warn":st==="out"?"bad":"gray") + '"><span class="dot"></span>' + STATUS_LABEL[st] + '</span>';
+    var stockVal = (it.stock === null || it.stock === undefined) ? "" : it.stock;
+    var listHTML = (it.list !== null && it.list !== undefined && Number(it.list) > Number(it.price))
+      ? '<span class="list">' + Number(it.list).toLocaleString("ko-KR") + '원</span>' : "";
+    var linkHTML = it.url
+      ? '<a class="plink" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="스마트스토어에서 보기">스토어 ↗</a>'
+      : '<span class="plink" style="color:#B3A794">링크 없음</span>';
+
+    var storeOpts = ["판매중","품절"].map(function(v){
+      return '<option value="' + v + '"' + (it.store===v ? " selected" : "") + '>' + v + '</option>';
+    }).join("");
+
+    return '<article class="' + cls + '" data-id="' + esc(it.code) + '">' +
+      '<div class="item-top">' +
+        '<span class="code">' + esc(it.code) + '</span>' +
+        '<div class="names">' +
+          '<p class="short" title="' + esc(it.full) + '">' + esc(it.short) + '</p>' +
+          '<div class="full">' + esc(it.full) + '</div>' +
+        '</div>' +
+        '<button class="icon-btn" type="button" data-act="del" aria-label="' + esc(it.short) + ' 삭제" title="목록에서 삭제">×</button>' +
+      '</div>' +
+      '<div class="meta">' +
+        '<span class="tag">' + esc(it.cat) + '</span>' +
+        '<select class="store" data-act="store" aria-label="스토어 상태" data-v="' + esc(it.store) + '">' + storeOpts + '</select>' +
+        '<span class="price">' + won(it.price) + listHTML + '</span>' +
+        linkHTML +
+      '</div>' +
+      '<div class="fields">' +
+        '<div class="frow">' +
+          '<span class="flabel">재고</span>' +
+          '<div class="stepper">' +
+            '<button class="step-btn" type="button" data-act="dec" aria-label="재고 1 빼기">−</button>' +
+            '<input type="number" min="0" inputmode="numeric" class="stock" data-act="stock" value="' + stockVal + '" placeholder="—" aria-label="재고 수량">' +
+            '<button class="step-btn" type="button" data-act="inc" aria-label="재고 1 더하기">+</button>' +
+          '</div>' +
+          badge +
+          '<span class="safety">안전 <input type="number" min="0" inputmode="numeric" class="safety-input" data-act="safety" value="' + safe(it) + '" aria-label="안전재고"></span>' +
+        '</div>' +
+        '<input class="memo" type="text" data-act="memo" value="' + esc(it.memo || "") + '" placeholder="메모 · 옵션 1~4호, 입고 예정 등" aria-label="메모">' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderList(){
+    var shown = state.items.filter(matches);
+    $("listCnt").textContent = shown.length;
+    if(!shown.length){
+      listEl.innerHTML = '<div class="empty"><b>조건에 맞는 상품이 없어요</b>검색어나 필터를 바꿔 보세요.</div>';
+      return;
+    }
+    listEl.innerHTML = shown.map(itemHTML).join("");
+  }
+
+  function renderAll(){
+    renderSummary();
+    renderChips();
+    renderList();
+  }
+
+  function find(code){ return state.items.filter(function(i){return i.code===code;})[0]; }
+
+  /* ── events ─────────────────────────── */
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]");
+    if(!btn) return;
+    var card = btn.closest("[data-id]");
+    if(!card) return;
+    var it = find(card.getAttribute("data-id"));
+    if(!it) return;
+    var act = btn.getAttribute("data-act");
+    if(act === "inc"){
+      it.stock = (it.stock === null || it.stock === undefined) ? 1 : Number(it.stock) + 1;
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(act === "dec"){
+      it.stock = (it.stock === null || it.stock === undefined) ? 0 : Math.max(0, Number(it.stock) - 1);
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(act === "del"){
+      deleteItem(it);
+    }
+  });
+
+  listEl.addEventListener("change", function(e){
+    var t = e.target;
+    var card = t.closest("[data-id]");
+    if(!card) return;
+    var it = find(card.getAttribute("data-id"));
+    if(!it) return;
+    if(t.classList.contains("stock")){
+      var v = t.value.trim();
+      if(v === ""){ it.stock = null; }
+      else { var n = parseInt(v,10); it.stock = isNaN(n) ? null : Math.max(0, n); }
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(t.classList.contains("safety-input")){
+      var s = parseInt(t.value,10);
+      it.safety = isNaN(s) ? 0 : Math.max(0, s);
+      saveState(); renderSummary(); renderChips(); renderList();
+    }else if(t.classList.contains("store")){
+      it.store = t.value;
+      saveState(); renderSummary(); renderList();
+    }
+  });
+
+  var memoTimer = null;
+  listEl.addEventListener("input", function(e){
+    var t = e.target;
+    if(!t.classList.contains("memo")) return;
+    var card = t.closest("[data-id]");
+    if(!card) return;
+    var it = find(card.getAttribute("data-id"));
+    if(!it) return;
+    it.memo = t.value;
+    clearTimeout(memoTimer);
+    memoTimer = setTimeout(saveState, 350);
+  });
+
+  $("chips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-filter]");
+    if(!b) return;
+    filter = b.getAttribute("data-filter");
+    renderChips();
+    renderList();
+  });
+
+  $("q").addEventListener("input", function(e){
+    query = e.target.value.trim().toLowerCase();
+    $("qClear").classList.toggle("on", query.length > 0);
+    renderList();
+  });
+  $("qClear").addEventListener("click", function(){
+    $("q").value = ""; query = ""; $("qClear").classList.remove("on"); renderList(); $("q").focus();
+  });
+
+  function deleteItem(it){
+    if(!confirm('"' + it.short + '" 상품을 목록에서 지울까요?\n지운 뒤 알림에서 ‘되돌리기’를 누르면 복구됩니다.')) return;
+    var idx = state.items.indexOf(it);
+    lastDeleted = {item: it, index: idx};
+    state.items.splice(idx, 1);
+    saveState(); renderAll();
+    toast('"' + it.short + '" 삭제됨', function(){
+      if(!lastDeleted) return;
+      state.items.splice(Math.min(lastDeleted.index, state.items.length), 0, lastDeleted.item);
+      lastDeleted = null;
+      saveState(); renderAll();
+      toast("복구했어요");
+    });
+  }
+
+  function toast(msg, undoFn){
+    var el = $("toast");
+    $("toastMsg").textContent = msg;
+    var act = $("toastAct");
+    if(undoFn){
+      act.hidden = false;
+      act.onclick = function(){ act.hidden = true; undoFn(); };
+    }else{
+      act.hidden = true;
+      act.onclick = null;
+    }
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, undoFn ? 7000 : 2600);
+  }
+
+  /* ── add dialog ─────────────────────── */
+  var dlg = $("addDlg");
+  function openAdd(){
+    $("addForm").reset();
+    $("fSafety").value = 5;
+    if(typeof dlg.showModal === "function"){ dlg.showModal(); }
+    else { dlg.setAttribute("open",""); }
+    setTimeout(function(){ $("fName").focus(); }, 60);
+  }
+  function closeAdd(){
+    if(typeof dlg.close === "function"){ dlg.close(); }
+    else { dlg.removeAttribute("open"); }
+  }
+  $("addBtn").addEventListener("click", openAdd);
+  $("addBtn2").addEventListener("click", openAdd);
+  $("fab").addEventListener("click", openAdd);
+  $("dlgClose").addEventListener("click", closeAdd);
+  $("dlgCancel").addEventListener("click", closeAdd);
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) closeAdd(); });
+
+  function nextCode(){
+    var max = 0;
+    state.items.forEach(function(it){
+      var m = /^P(\d+)$/.exec(it.code || "");
+      if(m) max = Math.max(max, parseInt(m[1],10));
+    });
+    return "P" + String(max + 1).padStart(2,"0");
+  }
+
+  $("addForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = $("fName").value.trim();
+    if(!name){ $("fName").focus(); return; }
+    var priceRaw = $("fPrice").value.trim();
+    var listRaw = $("fList").value.trim();
+    var stockRaw = $("fStock").value.trim();
+    var safetyRaw = $("fSafety").value.trim();
+    var url = $("fUrl").value.trim();
+    var item = {
+      code: nextCode(),
+      short: name,
+      full: name,
+      cat: $("fCat").value,
+      price: priceRaw === "" ? null : Math.max(0, parseInt(priceRaw,10) || 0),
+      list: listRaw === "" ? null : Math.max(0, parseInt(listRaw,10) || 0),
+      store: $("fStore").value,
+      stock: stockRaw === "" ? null : Math.max(0, parseInt(stockRaw,10) || 0),
+      safety: safetyRaw === "" ? 5 : Math.max(0, parseInt(safetyRaw,10) || 0),
+      memo: $("fMemo").value.trim(),
+      url: url
+    };
+    state.items.push(item);
+    saveState();
+    filter = "all"; query = ""; $("q").value = ""; $("qClear").classList.remove("on");
+    renderAll();
+    closeAdd();
+    toast(item.short + " 추가됨");
+    window.scrollTo({top: listEl.getBoundingClientRect().top + window.pageYOffset - 70, behavior:"smooth"});
+  });
+
+  /* ── CSV ────────────────────────────── */
+  function csvCell(v){
+    var s = (v === null || v === undefined) ? "" : String(v);
+    if(/[",\n\r]/.test(s)) return '"' + s.replace(/"/g,'""') + '"';
+    return s;
+  }
+  function exportCSV(){
+    var head = ["상품코드","상품명","카테고리","판매가","정가","판매상태","재고수량","안전재고","재고상태","메모","상품링크"];
+    var rows = [head.map(csvCell).join(",")];
+    state.items.forEach(function(it){
+      rows.push([
+        it.code, it.full || it.short, it.cat,
+        (it.price === null ? "" : it.price), (it.list === null ? "" : it.list),
+        it.store, (it.stock === null ? "" : it.stock), safe(it),
+        STATUS_LABEL[statusOf(it)], it.memo || "", it.url || ""
+      ].map(csvCell).join(","));
+    });
+    var d = new Date();
+    var stamp = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    var blob = new Blob(["\ufeff" + rows.join("\r\n")], {type:"text/csv;charset=utf-8;"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "천석가마-재고-" + stamp + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    toast("CSV 내보내기 완료 · " + state.items.length + "종");
+  }
+  ["csvTop","csvBtn","csvBtn2"].forEach(function(id){ $(id).addEventListener("click", exportCSV); });
+
+  /* ── reset ──────────────────────────── */
+  $("resetBtn").addEventListener("click", function(){
+    if(!confirm("모든 수정 내용이 사라지고 처음 17개 상품 기본값으로 돌아갑니다.\n계속할까요?\n(먼저 CSV로 내보내 두면 안전해요)")) return;
+    lastDeleted = null;
+    state = {items: clone(SEED), updatedAt:null};
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    saveState();
+    filter = "all"; query = ""; $("q").value = ""; $("qClear").classList.remove("on");
+    renderAll();
+    toast("처음 상태로 초기화했어요");
+  });
+
+  /* ── init ───────────────────────────── */
+  renderAll();
+  if(state.updatedAt){
+    try{
+      $("savedAt").innerHTML = '<span class="dot"></span>마지막 저장 · ' + new Date(state.updatedAt).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});
+    }catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
